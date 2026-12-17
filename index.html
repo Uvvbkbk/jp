@@ -1,0 +1,2717 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#f7f5f0">
+<title>日本旅游日语</title>
+
+<style>
+:root {
+  --bg:#f7f5f0;
+  --card:#ffffff;
+  --main:#b94d45;
+  --main-light:#f9eae7;
+  --text:#292b30;
+  --sub:#85858b;
+  --line:#eeeeea;
+  --blue:#526c91;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",
+  "Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-size:14px;
+}
+
+button,select {
+  font:inherit;
+}
+
+.app {
+  width:100%;
+  max-width:650px;
+  margin:auto;
+  padding:15px 13px 35px;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+
+.logo {
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.logo span {color:var(--main)}
+
+.subtitle {
+  font-size:11px;
+  color:var(--sub);
+  margin-top:4px;
+}
+
+.badge {
+  background:var(--main-light);
+  color:var(--main);
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.panel {
+  background:var(--card);
+  border-radius:15px;
+  padding:14px;
+  margin-bottom:12px;
+  box-shadow:0 2px 12px #302b2008;
+}
+
+.section-title {
+  font-weight:750;
+  font-size:14px;
+  margin-bottom:12px;
+}
+
+.scenes {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding-bottom:3px;
+  scrollbar-width:none;
+}
+
+.scenes::-webkit-scrollbar {display:none}
+
+@media (hover:hover) and (pointer:fine) {
+  .scenes {
+    scrollbar-width:thin;
+    scrollbar-color:#c9c4bc transparent;
+  }
+
+  .scenes::-webkit-scrollbar {
+    display:block;
+    height:6px;
+  }
+
+  .scenes::-webkit-scrollbar-thumb {
+    background:#c9c4bc;
+    border-radius:3px;
+  }
+}
+
+.scene {
+  flex-shrink:0;
+  border:1px solid var(--line);
+  background:#fafafa;
+  color:#555;
+  padding:9px 12px;
+  border-radius:10px;
+  font-size:12px;
+}
+
+.scene.active {
+  color:white;
+  background:var(--main);
+  border-color:var(--main);
+}
+
+.scene-info {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:13px;
+}
+
+.scene-name {
+  font-size:17px;
+  font-weight:800;
+}
+
+.scene-count {
+  font-size:11px;
+  color:var(--sub);
+}
+
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
+}
+
+.group {
+  display:flex;
+  gap:3px;
+  padding:3px;
+  background:#f2f2ef;
+  border-radius:9px;
+}
+
+.btn {
+  border:0;
+  border-radius:8px;
+  padding:8px 11px;
+  background:transparent;
+  color:#666;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.btn.active {
+  background:white;
+  color:var(--main);
+  font-weight:750;
+  box-shadow:0 1px 4px #00000010;
+}
+
+.speed-control {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-left:auto;
+  border:1px solid var(--line);
+  background:white;
+  border-radius:8px;
+  color:#555;
+  font-size:12px;
+}
+
+.speed-control button {
+  width:30px;
+  height:30px;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  color:var(--main);
+  font-size:18px;
+  cursor:pointer;
+}
+
+.speed-control button:disabled {
+  color:#bbb;
+  cursor:default;
+}
+
+.speed-value {
+  min-width:38px;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+
+.switches {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:11px;
+}
+
+.small-btn {
+  border:1px solid var(--line);
+  background:white;
+  color:#666;
+  padding:7px 10px;
+  border-radius:8px;
+  font-size:11px;
+}
+
+.small-btn.active {
+  background:var(--main-light);
+  border-color:#efd0ca;
+  color:var(--main);
+}
+
+.lesson-panel {
+  padding:13px;
+}
+
+.lesson-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:5px;
+}
+
+.lesson-top strong {
+  font-size:14px;
+}
+
+.lesson-top span {
+  color:var(--sub);
+  font-size:11px;
+}
+
+.tip {
+  font-size:11px;
+  color:#aaa;
+  margin:7px 0 12px;
+}
+
+.lesson {
+  position:relative;
+  padding:13px 8px;
+  border-bottom:1px solid var(--line);
+  cursor:pointer;
+  border-radius:8px;
+  transition:background .15s;
+}
+
+.lesson:last-child {border-bottom:0}
+
+.lesson:active,
+.lesson.playing {
+  background:#fff5f2;
+}
+
+.dialog {
+  padding:2px 0 8px;
+  border-bottom:1px solid var(--line);
+}
+
+.dialog:last-child {border-bottom:0}
+
+.dialog-head {
+  padding:9px 0 2px;
+}
+
+.dialog-title {
+  font-size:14px;
+  font-weight:750;
+  color:var(--text);
+}
+
+.dialog-scene {
+  color:#888;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:4px;
+}
+
+.dialog-roles {
+  color:var(--main);
+  font-size:11px;
+  margin-top:4px;
+}
+
+.lesson-speaker {
+  color:#9a7b76;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:2px;
+}
+
+.lesson-jp {
+  font-size:17px;
+  line-height:1.65;
+  font-weight:700;
+  color:#354c72;
+  padding-right:25px;
+}
+
+.lesson-kana {
+  color:#999;
+  font-size:11px;
+  margin-top:2px;
+}
+
+.lesson-cn {
+  color:#666;
+  font-size:13px;
+  margin-top:5px;
+  line-height:1.6;
+}
+
+.play-icon {
+  position:absolute;
+  right:6px;
+  top:15px;
+  color:var(--main);
+  font-size:15px;
+}
+
+.masked {
+  visibility:hidden;
+}
+
+.word-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.word {
+  background:#f6f6f3;
+  border:1px solid #efefeb;
+  border-radius:9px;
+  padding:9px 11px;
+  min-width:90px;
+  cursor:pointer;
+}
+
+.word:active {background:var(--main-light)}
+
+.word-jp {
+  font-size:14px;
+  font-weight:750;
+  color:#354c72;
+}
+
+.word-kana {
+  color:#999;
+  font-size:10px;
+  margin-top:3px;
+}
+
+.word-cn {
+  color:#777;
+  font-size:11px;
+  margin-top:4px;
+}
+
+.word-note {
+  color:#aaa;
+  font-size:10px;
+  margin-top:3px;
+  max-width:180px;
+}
+
+.empty {
+  color:#aaa;
+  font-size:12px;
+}
+
+.footer {
+  text-align:center;
+  color:#aaa;
+  font-size:11px;
+  padding:8px;
+}
+
+@media(max-width:380px) {
+  .app {padding:11px 9px 25px}
+  .panel {padding:12px}
+  .lesson-jp {font-size:16px}
+  .btn {padding:8px 9px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div>
+    <div class="logo">旅游日语<span>口语练习</span></div>
+    <div class="subtitle">每天练习一点，旅行交流更轻松</div>
+  </div>
+  <div class="badge">TRAVEL JAPANESE</div>
+</header>
+
+<div class="panel">
+  <div class="section-title">📍 选择旅游场景</div>
+  <div class="scenes" id="scenes"></div>
+</div>
+
+<div class="panel">
+  <div class="section-title">⚙️ 学习设置</div>
+
+  <div class="toolbar">
+    <div class="group">
+      <button class="btn active" id="easyBtn"
+        onclick="setLevel('easy')">简单版</button>
+      <button class="btn" id="hardBtn"
+        onclick="setLevel('hard')">困难版</button>
+    </div>
+
+    <div class="speed-control" aria-label="语音播放速度">
+      <button type="button" id="slowerBtn" aria-label="降低语速"
+        onclick="adjustSpeed(-1)">−</button>
+      <span class="speed-value" id="speedValue" aria-live="polite">1.0x</span>
+      <button type="button" id="fasterBtn" aria-label="提高语速"
+        onclick="adjustSpeed(1)">+</button>
+    </div>
+  </div>
+
+  <div class="switches">
+    <button class="small-btn" id="jpToggle"
+      onclick="toggle('jp')">日语：显示</button>
+
+    <button class="small-btn" id="cnToggle"
+      onclick="toggle('cn')">中文：显示</button>
+
+    <button class="small-btn" id="kanaToggle"
+      onclick="toggle('kana')">假名：显示</button>
+
+    <button class="small-btn" onclick="showAll()">全部显示</button>
+
+    <button class="small-btn" onclick="stopSpeech()">■ 停止</button>
+  </div>
+</div>
+
+<div class="panel lesson-panel">
+  <div class="scene-info">
+    <div class="scene-name" id="sceneName">✈️ 机场</div>
+    <div class="scene-count" id="sceneCount"></div>
+  </div>
+
+  <div class="lesson-top">
+    <strong id="levelName">简单版 · 练习句子</strong>
+    <span id="progress"></span>
+  </div>
+
+  <div class="tip">
+    ▶ 点击任意句子，即可播放日语发音<br>
+    无法正常播报语音？请使用浏览器打开本页面。
+  </div>
+
+  <div id="lessons"></div>
+</div>
+
+<div class="panel">
+  <div class="section-title">📚 本章重点词汇</div>
+  <div class="word-list" id="words"></div>
+</div>
+
+<div class="footer">
+  JAPANESE TRAVEL LEARNING · 日本旅行口语练习
+</div>
+
+</div>
+
+<!-- =================================
+     教学数据区：以后只需要修改这里
+     ================================= -->
+
+<script type="application/json" id="lesson-data">
+    
+{
+  "version": "2.0.0",
+  "language": {
+    "source": "zh-CN",
+    "target": "ja-JP"
+  },
+  "settings": {
+    "defaultLevel": "easy",
+    "defaultSpeed": 0.85,
+    "speeds": [0.6, 0.8, 1.0, 1.2, 1.5],
+    "maskJapanese": false,
+    "maskChinese": false,
+    "practiceMode": "two-person-roleplay",
+    "roleLabels": ["A", "B"],
+    "repeatAfterSwitch": true
+  },
+  "chapters": [
+    {
+      "id": "greetings",
+      "title": "基础寒暄与日常交流",
+      "category": "基础会话",
+      "description": "学习打招呼、自我介绍、表达感谢、请求帮助和简单交流。",
+      "easy": [
+        {
+          "id": "greetings_e01",
+          "title": "初次见面",
+          "scene": "两位游客在旅行途中认识。",
+          "roles": {
+            "A": "游客甲",
+            "B": "游客乙"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "こんにちは。", "kana": "こんにちは。", "zh": "你好。"},
+            {"speaker": "B", "ja": "こんにちは。", "kana": "こんにちは。", "zh": "你好。"},
+            {"speaker": "A", "ja": "お名前は何ですか。", "kana": "おなまえはなんですか。", "zh": "你叫什么名字？"},
+            {"speaker": "B", "ja": "田中です。あなたは？", "kana": "たなかです。あなたは？", "zh": "我姓田中。你呢？"},
+            {"speaker": "A", "ja": "私は王です。よろしくお願いします。", "kana": "わたしはおうです。よろしくおねがいします。", "zh": "我姓王，请多关照。"},
+            {"speaker": "B", "ja": "こちらこそ、よろしくお願いします。", "kana": "こちらこそ、よろしくおねがいします。", "zh": "我才是，请多关照。"}
+          ]
+        },
+        {
+          "id": "greetings_e02",
+          "title": "询问对方是否会说英语",
+          "scene": "游客向当地人询问语言沟通问题。",
+          "roles": {
+            "A": "游客",
+            "B": "当地人"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。", "kana": "すみません。", "zh": "不好意思。"},
+            {"speaker": "B", "ja": "はい、何でしょうか。", "kana": "はい、なんでしょうか。", "zh": "你好，请问有什么事？"},
+            {"speaker": "A", "ja": "英語を話せますか。", "kana": "えいごをはなせますか。", "zh": "你会说英语吗？"},
+            {"speaker": "B", "ja": "少しだけ話せます。", "kana": "すこしだけはなせます。", "zh": "我会说一点点。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢你。"},
+            {"speaker": "B", "ja": "どういたしまして。", "kana": "どういたしまして。", "zh": "不客气。"}
+          ]
+        },
+        {
+          "id": "greetings_e03",
+          "title": "请求别人帮忙",
+          "scene": "游客在街上遇到困难，向路人求助。",
+          "roles": {
+            "A": "游客",
+            "B": "路人"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません、ちょっといいですか。", "kana": "すみません、ちょっといいですか。", "zh": "不好意思，可以打扰一下吗？"},
+            {"speaker": "B", "ja": "はい、大丈夫ですよ。", "kana": "はい、だいじょうぶですよ。", "zh": "可以，没问题。"},
+            {"speaker": "A", "ja": "手伝ってもらえますか。", "kana": "てつだってもらえますか。", "zh": "可以帮我一下吗？"},
+            {"speaker": "B", "ja": "もちろんです。", "kana": "もちろんです。", "zh": "当然可以。"},
+            {"speaker": "A", "ja": "助かりました。ありがとうございます。", "kana": "たすかりました。ありがとうございます。", "zh": "帮大忙了，谢谢你。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "greetings_h01",
+          "title": "自然地认识新朋友",
+          "scene": "两人在旅行活动中认识，进行稍长的自我介绍。",
+          "roles": {
+            "A": "来自海外的游客",
+            "B": "日本当地游客"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "初めまして。旅行で日本に来ている王と申します。", "kana": "はじめまして。りょこうでにほんにきているおうともうします。", "zh": "初次见面，我姓王，是来日本旅行的。"},
+            {"speaker": "B", "ja": "初めまして。田中と申します。どちらからいらっしゃったんですか。", "kana": "はじめまして。たなかともうします。どちらからいらっしゃったんですか。", "zh": "初次见面，我姓田中。请问您从哪里来？"},
+            {"speaker": "A", "ja": "中国から来ました。今回が初めての日本旅行なんです。", "kana": "ちゅうごくからきました。こんかいがはじめてのにほんりょこうなんです。", "zh": "我从中国来。这次是我第一次来日本旅行。"},
+            {"speaker": "B", "ja": "そうなんですね。日本で行ってみたい場所はありますか。", "kana": "そうなんですね。にほんでいってみたいばしょはありますか。", "zh": "原来如此。日本有没有特别想去的地方？"},
+            {"speaker": "A", "ja": "京都のお寺や東京の街を見てみたいと思っています。", "kana": "きょうとのおてらやとうきょうのまちをみてみたいとおもっています。", "zh": "我想看看京都的寺庙和东京的街道。"},
+            {"speaker": "B", "ja": "いいですね。ぜひ日本での旅行を楽しんでください。", "kana": "いいですね。ぜひにほんでのりょこうをたのしんでください。", "zh": "真不错，希望你在日本玩得开心。"}
+          ]
+        },
+        {
+          "id": "greetings_h02",
+          "title": "听不懂时请对方重复",
+          "scene": "两人交流时，游客没有听清对方的话。",
+          "roles": {
+            "A": "游客",
+            "B": "工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません、日本語がまだあまり上手ではありません。", "kana": "すみません、にほんごがまだあまりじょうずではありません。", "zh": "不好意思，我的日语还不是很好。"},
+            {"speaker": "B", "ja": "そうですか。ゆっくり話しましょうか。", "kana": "そうですか。ゆっくりはなしましょうか。", "zh": "这样啊。那我说慢一点好吗？"},
+            {"speaker": "A", "ja": "ありがとうございます。もう一度説明していただけますか。", "kana": "ありがとうございます。もういちどせつめいしていただけますか。", "zh": "谢谢您。可以再解释一遍吗？"},
+            {"speaker": "B", "ja": "もちろんです。こちらの紙をご覧ください。", "kana": "もちろんです。こちらのかみをごらんください。", "zh": "当然可以。请看这张纸。"},
+            {"speaker": "A", "ja": "分かりました。つまり、ここで待てばいいんですね。", "kana": "わかりました。つまり、ここでまてばいいんですね。", "zh": "明白了。也就是说，在这里等就可以了，对吧？"},
+            {"speaker": "B", "ja": "はい、そのとおりです。", "kana": "はい、そのとおりです。", "zh": "是的，正是这样。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "初めまして", "kana": "はじめまして", "zh": "初次见面", "note": "第一次见面时使用。"},
+        {"ja": "よろしくお願いします", "kana": "よろしくおねがいします", "zh": "请多关照", "note": "初次见面或请求合作时常用。"},
+        {"ja": "すみません", "kana": "すみません", "zh": "不好意思、对不起", "note": "也可用于引起别人注意。"},
+        {"ja": "もう一度", "kana": "もういちど", "zh": "再一次", "note": "请求重复时使用。"},
+        {"ja": "ゆっくり", "kana": "ゆっくり", "zh": "慢慢地", "note": "可以和話してください搭配。"},
+        {"ja": "手伝う", "kana": "てつだう", "zh": "帮忙", "note": "手伝ってください表示请帮帮我。"}
+      ]
+    },
+    {
+      "id": "airport",
+      "title": "机场入境与海关",
+      "category": "机场出行",
+      "description": "练习入境检查、行李提取、海关询问、机场问路和航班信息。",
+      "easy": [
+        {
+          "id": "airport_e01",
+          "title": "入境时回答问题",
+          "scene": "游客在入境检查柜台接受询问。",
+          "roles": {
+            "A": "入境旅客",
+            "B": "入境检查人员"
+          },
+          "turns": [
+            {"speaker": "B", "ja": "日本には何日間滞在しますか。", "kana": "にほんにはなんにちかんたいざいしますか。", "zh": "您将在日本停留几天？"},
+            {"speaker": "A", "ja": "七日間です。", "kana": "なのかかんです。", "zh": "七天。"},
+            {"speaker": "B", "ja": "日本に来た目的は何ですか。", "kana": "にほんにきたもくてきはなんですか。", "zh": "您来日本的目的是什么？"},
+            {"speaker": "A", "ja": "観光です。", "kana": "かんこうです。", "zh": "旅游观光。"},
+            {"speaker": "B", "ja": "ホテルは予約していますか。", "kana": "ホテルはよやくしていますか。", "zh": "您预订酒店了吗？"},
+            {"speaker": "A", "ja": "はい、予約しています。", "kana": "はい、よやくしています。", "zh": "是的，已经预订了。"}
+          ]
+        },
+        {
+          "id": "airport_e02",
+          "title": "询问行李转盘",
+          "scene": "游客找不到自己的行李转盘。",
+          "roles": {
+            "A": "游客",
+            "B": "机场工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。", "kana": "すみません。", "zh": "不好意思。"},
+            {"speaker": "B", "ja": "はい、どうしましたか。", "kana": "はい、どうしましたか。", "zh": "您好，怎么了？"},
+            {"speaker": "A", "ja": "荷物はどこで受け取れますか。", "kana": "にもつはどこでうけとれますか。", "zh": "在哪里可以领取行李？"},
+            {"speaker": "B", "ja": "三番のターンテーブルです。", "kana": "さんばんのターンテーブルです。", "zh": "在三号行李转盘。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        },
+        {
+          "id": "airport_e03",
+          "title": "询问机场交通",
+          "scene": "游客想从机场乘坐电车前往市区。",
+          "roles": {
+            "A": "游客",
+            "B": "机场服务人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "市内まで行きたいです。", "kana": "しないまでいきたいです。", "zh": "我想去市区。"},
+            {"speaker": "B", "ja": "電車で行きますか。", "kana": "でんしゃでいきますか。", "zh": "您要坐电车去吗？"},
+            {"speaker": "A", "ja": "はい。乗り場はどこですか。", "kana": "はい。のりばはどこですか。", "zh": "是的。乘车处在哪里？"},
+            {"speaker": "B", "ja": "このエスカレーターを下りてください。", "kana": "このエスカレーターをおりてください。", "zh": "请乘坐这部扶梯下去。"},
+            {"speaker": "A", "ja": "分かりました。ありがとうございます。", "kana": "わかりました。ありがとうございます。", "zh": "明白了，谢谢。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "airport_h01",
+          "title": "入境检查完整对话",
+          "scene": "入境检查人员详细询问旅行目的、住宿和返程安排。",
+          "roles": {
+            "A": "入境旅客",
+            "B": "入境检查人员"
+          },
+          "turns": [
+            {"speaker": "B", "ja": "今回、日本に来られた目的を教えてください。", "kana": "こんかい、にほんにこられたもくてきをおしえてください。", "zh": "请告诉我您这次来日本的目的。"},
+            {"speaker": "A", "ja": "観光が目的です。東京と京都を旅行する予定です。", "kana": "かんこうがもくてきです。とうきょうときょうとをりょこうするよていです。", "zh": "目的是旅游。我计划去东京和京都旅行。"},
+            {"speaker": "B", "ja": "日本にはどのくらい滞在されますか。", "kana": "にほんにはどのくらいたいざいされますか。", "zh": "您计划在日本停留多久？"},
+            {"speaker": "A", "ja": "一週間ほど滞在する予定です。", "kana": "いっしゅうかんほどたいざいするよていです。", "zh": "预计停留一周左右。"},
+            {"speaker": "B", "ja": "滞在中の宿泊先は決まっていますか。", "kana": "たいざいちゅうのしゅくはくさきはきまっていますか。", "zh": "您在日本期间的住宿地点已经确定了吗？"},
+            {"speaker": "A", "ja": "はい、最初の三泊は東京のホテルを予約しています。", "kana": "はい、さいしょのさんぱくはとうきょうのホテルをよやくしています。", "zh": "是的，前三晚已经预订了东京的酒店。"},
+            {"speaker": "B", "ja": "帰国する航空券はお持ちですか。", "kana": "きこくするこうくうけんはおもちですか。", "zh": "您有回国的机票吗？"},
+            {"speaker": "A", "ja": "はい。こちらが帰りの航空券の予約確認書です。", "kana": "はい。こちらがかえりのこうくうけんのよやくかくにんしょです。", "zh": "有的。这是我的返程机票预订确认单。"}
+          ]
+        },
+        {
+          "id": "airport_h02",
+          "title": "行李出现问题",
+          "scene": "游客发现托运行李没有出现在转盘上。",
+          "roles": {
+            "A": "旅客",
+            "B": "行李服务柜台人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。預けた荷物がまだ出てこないのですが。", "kana": "すみません。あずけたにもつがまだでてこないのですが。", "zh": "不好意思，我托运的行李还没有出来。"},
+            {"speaker": "B", "ja": "申し訳ございません。どちらの便で到着されましたか。", "kana": "もうしわけございません。どちらのびんでとうちゃくされましたか。", "zh": "非常抱歉。请问您乘坐哪一班航班抵达？"},
+            {"speaker": "A", "ja": "中国からの便で、便名は〇〇です。", "kana": "ちゅうごくからのびんで、びんめいは〇〇です。", "zh": "是从中国飞来的航班，航班号是〇〇。"},
+            {"speaker": "B", "ja": "お荷物の特徴を教えていただけますか。", "kana": "おにもつのとくちょうをおしえていただけますか。", "zh": "可以告诉我行李的特征吗？"},
+            {"speaker": "A", "ja": "黒いスーツケースで、赤いタグが付いています。", "kana": "くろいスーツケースで、あかいタグがついています。", "zh": "是一个黑色行李箱，上面有红色标签。"},
+            {"speaker": "B", "ja": "確認いたしますので、こちらで少々お待ちください。", "kana": "かくにんいたしますので、こちらでしょうしょうおまちください。", "zh": "我会帮您确认，请在这里稍等。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "入国審査", "kana": "にゅうこくしんさ", "zh": "入境检查", "note": "入境柜台的检查程序。"},
+        {"ja": "滞在", "kana": "たいざい", "zh": "停留", "note": "日本に滞在する表示在日本停留。"},
+        {"ja": "観光", "kana": "かんこう", "zh": "观光、旅游", "note": "说明旅行目的时常用。"},
+        {"ja": "荷物", "kana": "にもつ", "zh": "行李", "note": "可以指随身行李或托运行李。"},
+        {"ja": "預ける", "kana": "あずける", "zh": "寄存、托付", "note": "荷物を預ける表示托运行李。"},
+        {"ja": "乗り場", "kana": "のりば", "zh": "乘车处", "note": "常用于电车、巴士和出租车乘车点。"}
+      ]
+    },
+    {
+      "id": "hotel",
+      "title": "酒店入住与退房",
+      "category": "住宿",
+      "description": "练习酒店办理入住、确认预订、询问设施、提出需求和退房。",
+      "easy": [
+        {
+          "id": "hotel_e01",
+          "title": "办理入住",
+          "scene": "游客到酒店前台办理入住手续。",
+          "roles": {
+            "A": "住客",
+            "B": "前台工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "チェックインをお願いします。", "kana": "チェックインをおねがいします。", "zh": "我想办理入住。"},
+            {"speaker": "B", "ja": "お名前をお願いします。", "kana": "おなまえをおねがいします。", "zh": "请问您的姓名是？"},
+            {"speaker": "A", "ja": "王です。予約しています。", "kana": "おうです。よやくしています。", "zh": "我姓王，已经预订了。"},
+            {"speaker": "B", "ja": "パスポートを見せてください。", "kana": "パスポートをみせてください。", "zh": "请出示护照。"},
+            {"speaker": "A", "ja": "はい、どうぞ。", "kana": "はい、どうぞ。", "zh": "好的，请看。"},
+            {"speaker": "B", "ja": "ありがとうございます。こちらが部屋の鍵です。", "kana": "ありがとうございます。こちらがへやのかぎです。", "zh": "谢谢。这是您的房间钥匙。"}
+          ]
+        },
+        {
+          "id": "hotel_e02",
+          "title": "询问早餐时间",
+          "scene": "住客向前台询问早餐服务。",
+          "roles": {
+            "A": "住客",
+            "B": "前台工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "朝ご飯は何時からですか。", "kana": "あさごはんはなんじからですか。", "zh": "早餐几点开始？"},
+            {"speaker": "B", "ja": "朝七時から十時までです。", "kana": "あさしちじからじゅうじまでです。", "zh": "早上七点到十点。"},
+            {"speaker": "A", "ja": "どこで食べられますか。", "kana": "どこでたべられますか。", "zh": "在哪里吃？"},
+            {"speaker": "B", "ja": "一階のレストランです。", "kana": "いっかいのレストランです。", "zh": "在一楼的餐厅。"},
+            {"speaker": "A", "ja": "分かりました。ありがとうございます。", "kana": "わかりました。ありがとうございます。", "zh": "明白了，谢谢。"}
+          ]
+        },
+        {
+          "id": "hotel_e03",
+          "title": "办理退房",
+          "scene": "住客准备离开酒店。",
+          "roles": {
+            "A": "住客",
+            "B": "前台工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "チェックアウトをお願いします。", "kana": "チェックアウトをおねがいします。", "zh": "我想办理退房。"},
+            {"speaker": "B", "ja": "お部屋の番号をお願いします。", "kana": "おへやのばんごうをおねがいします。", "zh": "请告诉我房间号码。"},
+            {"speaker": "A", "ja": "五〇二号室です。", "kana": "ごひゃくにごうしつです。", "zh": "502号房。"},
+            {"speaker": "B", "ja": "追加料金はございません。", "kana": "ついかりょうきんはございません。", "zh": "没有额外费用。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "hotel_h01",
+          "title": "确认预订并提出房间需求",
+          "scene": "住客办理入住，并询问房间和行李服务。",
+          "roles": {
+            "A": "住客",
+            "B": "酒店前台"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "本日から二泊で予約している王と申します。", "kana": "ほんじつからにはくでよやくしているおうともうします。", "zh": "我姓王，预订了从今天开始住两晚的房间。"},
+            {"speaker": "B", "ja": "王様ですね。ご予約を確認いたしますので、少々お待ちください。", "kana": "おうさまですね。ごよやくをかくにんいたしますので、しょうしょうおまちください。", "zh": "您是王先生/女士，对吗？我确认一下预订，请稍等。"},
+            {"speaker": "B", "ja": "禁煙のダブルルームでご予約を承っております。", "kana": "きんえんのダブルルームでごよやくをうけたまわっております。", "zh": "您预订的是禁烟双人房。"},
+            {"speaker": "A", "ja": "ありがとうございます。できれば静かな部屋をお願いできますか。", "kana": "ありがとうございます。できればしずかなへやをおねがいできますか。", "zh": "谢谢。如果可以的话，能安排一间安静的房间吗？"},
+            {"speaker": "B", "ja": "空室を確認いたします。高層階のお部屋でしたらご用意できます。", "kana": "くうしつをかくにんいたします。こうそうかいのおへやでしたらごよういできます。", "zh": "我确认一下空房。如果是高楼层的房间，可以为您安排。"},
+            {"speaker": "A", "ja": "それでお願いします。荷物を先に預けることはできますか。", "kana": "それでおねがいします。にもつをさきにあずけることはできますか。", "zh": "那就麻烦您了。我可以先寄存行李吗？"},
+            {"speaker": "B", "ja": "もちろんです。チェックインのお手続きが終わりましたら、お預かりいたします。", "kana": "もちろんです。チェックインのおてつづきがおわりましたら、おあずかりいたします。", "zh": "当然可以。办理完入住手续后，我们可以帮您寄存。"}
+          ]
+        },
+        {
+          "id": "hotel_h02",
+          "title": "房间设施出现问题",
+          "scene": "住客发现房间空调无法正常工作。",
+          "roles": {
+            "A": "住客",
+            "B": "前台工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。部屋のエアコンが動かないようなのですが。", "kana": "すみません。へやのエアコンがうごかないようなのですが。", "zh": "不好意思，房间里的空调好像无法运行。"},
+            {"speaker": "B", "ja": "ご不便をおかけして申し訳ございません。何号室でしょうか。", "kana": "ごふべんをおかけしてもうしわけございません。なんごうしつでしょうか。", "zh": "给您带来不便，非常抱歉。请问您住几号房？"},
+            {"speaker": "A", "ja": "五〇二号室です。電源を入れても動きません。", "kana": "ごひゃくにごうしつです。でんげんをいれてもうごきません。", "zh": "502号房。即使打开电源也不运转。"},
+            {"speaker": "B", "ja": "係の者をお部屋に向かわせてもよろしいでしょうか。", "kana": "かかりのものをおへやにむかわせてもよろしいでしょうか。", "zh": "我们可以安排工作人员去您的房间检查吗？"},
+            {"speaker": "A", "ja": "はい。できれば早めに確認していただけると助かります。", "kana": "はい。できればはやめにかくにんしていただけるとたすかります。", "zh": "可以。如果能尽快检查的话就太好了。"},
+            {"speaker": "B", "ja": "かしこまりました。すぐに確認いたします。", "kana": "かしこまりました。すぐにかくにんいたします。", "zh": "好的，我们马上处理。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "予約", "kana": "よやく", "zh": "预订", "note": "ホテルを予約する表示预订酒店。"},
+        {"ja": "宿泊", "kana": "しゅくはく", "zh": "住宿", "note": "宿泊料金表示住宿费用。"},
+        {"ja": "禁煙", "kana": "きんえん", "zh": "禁烟", "note": "禁煙ルーム表示禁烟房。"},
+        {"ja": "空室", "kana": "くうしつ", "zh": "空房", "note": "询问酒店是否有空房时使用。"},
+        {"ja": "預かる", "kana": "あずかる", "zh": "代为保管", "note": "荷物をお預かりします是酒店常用表达。"},
+        {"ja": "追加料金", "kana": "ついかりょうきん", "zh": "额外费用", "note": "询问是否需要额外付费。"}
+      ]
+    },
+    {
+      "id": "restaurant",
+      "title": "餐厅点餐与结账",
+      "category": "餐饮",
+      "description": "练习进店、询问菜单、点菜、饮食限制、加菜和结账。",
+      "easy": [
+        {
+          "id": "restaurant_e01",
+          "title": "询问是否有座位",
+          "scene": "两位游客走进餐厅。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。二人ですが、席はありますか。", "kana": "すみません。ふたりですが、せきはありますか。", "zh": "不好意思，我们两个人，有座位吗？"},
+            {"speaker": "B", "ja": "はい、こちらへどうぞ。", "kana": "はい、こちらへどうぞ。", "zh": "有的，请往这边走。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"},
+            {"speaker": "B", "ja": "こちらがメニューです。", "kana": "こちらがメニューです。", "zh": "这是菜单。"},
+            {"speaker": "A", "ja": "おすすめは何ですか。", "kana": "おすすめはなんですか。", "zh": "有什么推荐的吗？"},
+            {"speaker": "B", "ja": "ラーメンがおすすめです。", "kana": "ラーメンがおすすめです。", "zh": "推荐拉面。"}
+          ]
+        },
+        {
+          "id": "restaurant_e02",
+          "title": "点餐",
+          "scene": "顾客看完菜单后开始点餐。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "B", "ja": "ご注文はお決まりですか。", "kana": "ごちゅうもんはおきまりですか。", "zh": "您决定好要点什么了吗？"},
+            {"speaker": "A", "ja": "ラーメンを一つお願いします。", "kana": "ラーメンをひとつおねがいします。", "zh": "请给我一份拉面。"},
+            {"speaker": "B", "ja": "お飲み物はいかがですか。", "kana": "おのみものはいかがですか。", "zh": "需要饮料吗？"},
+            {"speaker": "A", "ja": "水をお願いします。", "kana": "みずをおねがいします。", "zh": "请给我水。"},
+            {"speaker": "B", "ja": "かしこまりました。", "kana": "かしこまりました。", "zh": "好的，明白了。"}
+          ]
+        },
+        {
+          "id": "restaurant_e03",
+          "title": "结账",
+          "scene": "顾客吃完饭后准备付款。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません、お会計をお願いします。", "kana": "すみません、おかいけいをおねがいします。", "zh": "不好意思，请帮我结账。"},
+            {"speaker": "B", "ja": "合計で二千円です。", "kana": "ごうけいでにせんえんです。", "zh": "一共两千日元。"},
+            {"speaker": "A", "ja": "カードは使えますか。", "kana": "カードはつかえますか。", "zh": "可以刷卡吗？"},
+            {"speaker": "B", "ja": "はい、使えます。", "kana": "はい、つかえます。", "zh": "可以使用。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "restaurant_h01",
+          "title": "询问推荐菜和口味",
+          "scene": "顾客不太熟悉日本料理，请店员推荐适合的菜。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "初めて来たのですが、こちらのお店で人気の料理は何ですか。", "kana": "はじめてきたのですが、こちらのおみせでにんきのりょうりはなんですか。", "zh": "我是第一次来，请问贵店最受欢迎的料理是什么？"},
+            {"speaker": "B", "ja": "当店では、醤油ラーメンと餃子が特に人気です。", "kana": "とうてんでは、しょうゆラーメンとぎょうざがとくににんきです。", "zh": "本店的酱油拉面和饺子特别受欢迎。"},
+            {"speaker": "A", "ja": "辛いものが少し苦手なのですが、辛くない料理はありますか。", "kana": "からいものがすこしにがてなのですが、からくないりょうりはありますか。", "zh": "我不太能吃辣，有不辣的料理吗？"},
+            {"speaker": "B", "ja": "醤油ラーメンでしたら、辛くありません。", "kana": "しょうゆラーメンでしたら、からくありません。", "zh": "如果是酱油拉面的话，就不辣。"},
+            {"speaker": "A", "ja": "では、醤油ラーメンと餃子を一人前ずつお願いします。", "kana": "では、しょうゆラーメンとぎょうざをいちにんまえずつおねがいします。", "zh": "那么请各来一份酱油拉面和饺子。"},
+            {"speaker": "B", "ja": "かしこまりました。お飲み物はよろしいですか。", "kana": "かしこまりました。おのみものはよろしいですか。", "zh": "好的。饮料还需要吗？"},
+            {"speaker": "A", "ja": "水を二ついただけますか。", "kana": "みずをふたついただけますか。", "zh": "可以给我们两杯水吗？"}
+          ]
+        },
+        {
+          "id": "restaurant_h02",
+          "title": "说明过敏与饮食限制",
+          "scene": "顾客对某种食材过敏，需要向店员确认菜品成分。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。私はエビにアレルギーがあるのですが。", "kana": "すみません。わたしはエビにアレルギーがあるのですが。", "zh": "不好意思，我对虾过敏。"},
+            {"speaker": "B", "ja": "かしこまりました。エビを使っていない料理をご案内します。", "kana": "かしこまりました。エビをつかっていないりょうりをごあんないします。", "zh": "明白了。我为您介绍不使用虾的料理。"},
+            {"speaker": "A", "ja": "調味料やスープにもエビが入っていないか確認していただけますか。", "kana": "ちょうみりょうやスープにもエビがはいっていないかかくにんしていただけますか。", "zh": "可以帮我确认调味料和汤里也没有虾吗？"},
+            {"speaker": "B", "ja": "厨房に確認いたしますので、少々お待ちください。", "kana": "ちゅうぼうにかくにんいたしますので、しょうしょうおまちください。", "zh": "我向厨房确认一下，请稍等。"},
+            {"speaker": "B", "ja": "申し訳ありませんが、一部の料理は同じ調理器具を使用しています。", "kana": "もうしわけありませんが、いちぶのりょうりはおなじちょうりきぐをしようしています。", "zh": "很抱歉，部分菜品使用相同的烹饪器具。"},
+            {"speaker": "A", "ja": "分かりました。安全に食べられる料理があるか、もう一度確認していただけますか。", "kana": "わかりました。あんぜんにたべられるりょうりがあるか、もういちどかくにんしていただけますか。", "zh": "明白了。可以再帮我确认是否有能安全食用的菜品吗？"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "注文", "kana": "ちゅうもん", "zh": "点餐、订单", "note": "注文をお願いします表示我要点餐。"},
+        {"ja": "おすすめ", "kana": "おすすめ", "zh": "推荐", "note": "おすすめは何ですか表示有什么推荐？"},
+        {"ja": "お会計", "kana": "おかいけい", "zh": "结账", "note": "お会計をお願いします表示请结账。"},
+        {"ja": "一人前", "kana": "いちにんまえ", "zh": "一人份", "note": "料理的份量单位。"},
+        {"ja": "苦手", "kana": "にがて", "zh": "不擅长、不喜欢", "note": "辛いものが苦手表示不太能吃辣。"},
+        {"ja": "アレルギー", "kana": "アレルギー", "zh": "过敏", "note": "说明食物过敏时使用。"},
+        {"ja": "調味料", "kana": "ちょうみりょう", "zh": "调味料", "note": "询问食物成分时常用。"}
+      ]
+    },
+    {
+      "id": "shopping",
+      "title": "购物、免税与退换货",
+      "category": "购物",
+      "description": "练习询问价格、颜色、尺寸、试穿、付款、免税和退换货。",
+      "easy": [
+        {
+          "id": "shopping_e01",
+          "title": "询问商品价格",
+          "scene": "顾客在商店看中一件商品。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。これはいくらですか。", "kana": "すみません。これはいくらですか。", "zh": "不好意思，这个多少钱？"},
+            {"speaker": "B", "ja": "三千円です。", "kana": "さんぜんえんです。", "zh": "三千日元。"},
+            {"speaker": "A", "ja": "ほかの色はありますか。", "kana": "ほかのいろはありますか。", "zh": "有其他颜色吗？"},
+            {"speaker": "B", "ja": "黒と白があります。", "kana": "くろとしろがあります。", "zh": "有黑色和白色。"},
+            {"speaker": "A", "ja": "黒を見せてください。", "kana": "くろをみせてください。", "zh": "请给我看看黑色的。"}
+          ]
+        },
+        {
+          "id": "shopping_e02",
+          "title": "询问尺寸",
+          "scene": "顾客在服装店寻找合适的尺码。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "この服のMサイズはありますか。", "kana": "このふくのエムサイズはありますか。", "zh": "这件衣服有 M 码吗？"},
+            {"speaker": "B", "ja": "はい、ございます。", "kana": "はい、ございます。", "zh": "有的。"},
+            {"speaker": "A", "ja": "試着してもいいですか。", "kana": "しちゃくしてもいいですか。", "zh": "可以试穿吗？"},
+            {"speaker": "B", "ja": "はい、試着室はこちらです。", "kana": "はい、しちゃくしつはこちらです。", "zh": "可以，试衣间在这边。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        },
+        {
+          "id": "shopping_e03",
+          "title": "付款与购物袋",
+          "scene": "顾客购买商品后准备付款。",
+          "roles": {
+            "A": "顾客",
+            "B": "收银员"
+          },
+          "turns": [
+            {"speaker": "B", "ja": "お支払いはどうされますか。", "kana": "おしはらいはどうされますか。", "zh": "您要怎么付款？"},
+            {"speaker": "A", "ja": "クレジットカードでお願いします。", "kana": "クレジットカードでおねがいします。", "zh": "请用信用卡付款。"},
+            {"speaker": "B", "ja": "袋はご利用になりますか。", "kana": "ふくろはごりようになりますか。", "zh": "您需要购物袋吗？"},
+            {"speaker": "A", "ja": "はい、一枚お願いします。", "kana": "はい、いちまいおねがいします。", "zh": "需要，请给我一个。"},
+            {"speaker": "B", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢光临。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "shopping_h01",
+          "title": "询问免税手续",
+          "scene": "游客在百货商店购买商品，询问免税条件和手续。",
+          "roles": {
+            "A": "外国游客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "こちらの商品は免税の対象になりますか。", "kana": "こちらのしょうひんはめんぜいのたいしょうになりますか。", "zh": "请问这件商品可以免税吗？"},
+            {"speaker": "B", "ja": "はい、条件を満たしていれば免税でご購入いただけます。", "kana": "はい、じょうけんをみたしていればめんぜいでごこうにゅういただけます。", "zh": "可以，如果符合条件，就能以免税方式购买。"},
+            {"speaker": "A", "ja": "手続きにはパスポートが必要ですか。", "kana": "てつづきにはパスポートがひつようですか。", "zh": "办理手续需要护照吗？"},
+            {"speaker": "B", "ja": "はい。お会計の際にパスポートをご提示ください。", "kana": "はい。おかいけいのさいにパスポートをごていじください。", "zh": "需要。结账时请出示护照。"},
+            {"speaker": "A", "ja": "免税手続きはこの売り場でできますか。", "kana": "めんぜいてつづきはこのうりばでできますか。", "zh": "免税手续可以在这个柜台办理吗？"},
+            {"speaker": "B", "ja": "こちらでは通常のお会計をしていただき、免税カウンターで手続きをお願いします。", "kana": "こちらではつうじょうのおかいけいをしていただき、めんぜいカウンターでてつづきをおねがいします。", "zh": "请先在这里正常结账，再到免税柜台办理手续。"}
+          ]
+        },
+        {
+          "id": "shopping_h02",
+          "title": "商品退换货",
+          "scene": "顾客买回商品后发现尺寸不合适，询问能否更换。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "先日こちらで購入した服なのですが、サイズを交換していただけますか。", "kana": "せんじつこちらでこうにゅうしたふくなのですが、サイズをこうかんしていただけますか。", "zh": "这是我前几天在这里买的衣服，可以帮我更换尺码吗？"},
+            {"speaker": "B", "ja": "レシートはお持ちでしょうか。", "kana": "レシートはおもちでしょうか。", "zh": "请问您带购物小票了吗？"},
+            {"speaker": "A", "ja": "はい、こちらです。試着したところ、少し小さかったです。", "kana": "はい、こちらです。しちゃくしたところ、すこしちいさかったです。", "zh": "带了，在这里。试穿后发现有点小。"},
+            {"speaker": "B", "ja": "同じ商品の別のサイズでしたら、在庫を確認できます。", "kana": "おなじしょうひんのべつのサイズでしたら、ざいこをかくにんできます。", "zh": "如果是同一款商品的其他尺码，我们可以帮您确认库存。"},
+            {"speaker": "A", "ja": "一つ大きいサイズはありますか。", "kana": "ひとつおおきいサイズはありますか。", "zh": "有大一码的吗？"},
+            {"speaker": "B", "ja": "確認いたしますので、少々お待ちください。", "kana": "かくにんいたしますので、しょうしょうおまちください。", "zh": "我确认一下，请稍等。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "値段", "kana": "ねだん", "zh": "价格", "note": "値段を聞く表示询问价格。"},
+        {"ja": "試着", "kana": "しちゃく", "zh": "试穿", "note": "試着してもいいですか表示可以试穿吗？"},
+        {"ja": "在庫", "kana": "ざいこ", "zh": "库存", "note": "在庫がありますか表示有库存吗？"},
+        {"ja": "免税", "kana": "めんぜい", "zh": "免税", "note": "免税手続き表示免税手续。"},
+        {"ja": "交換", "kana": "こうかん", "zh": "交换、更换", "note": "サイズを交換する表示更换尺码。"},
+        {"ja": "返品", "kana": "へんぴん", "zh": "退货", "note": "返品できますか表示可以退货吗？"}
+      ]
+    },
+    {
+      "id": "transport",
+      "title": "电车、地铁与公交",
+      "category": "交通",
+      "description": "练习购买车票、询问线路、换乘、确认站台和乘坐公交车。",
+      "easy": [
+        {
+          "id": "transport_e01",
+          "title": "询问去某个车站的路线",
+          "scene": "游客向车站工作人员询问去新宿的路线。",
+          "roles": {
+            "A": "游客",
+            "B": "车站工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "新宿駅へ行きたいです。", "kana": "しんじゅくえきへいきたいです。", "zh": "我想去新宿站。"},
+            {"speaker": "B", "ja": "何線に乗りますか。", "kana": "なにせんにのりますか。", "zh": "您要乘坐哪条线路？"},
+            {"speaker": "A", "ja": "どの電車に乗ればいいですか。", "kana": "どのでんしゃにのればいいですか。", "zh": "我应该坐哪一班电车？"},
+            {"speaker": "B", "ja": "山手線に乗ってください。", "kana": "やまのてせんにのってください。", "zh": "请乘坐山手线。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        },
+        {
+          "id": "transport_e02",
+          "title": "购买车票",
+          "scene": "游客在售票机附近询问车票价格。",
+          "roles": {
+            "A": "游客",
+            "B": "车站工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "渋谷までいくらですか。", "kana": "しぶやまでいくらですか。", "zh": "到涩谷多少钱？"},
+            {"speaker": "B", "ja": "二百円です。", "kana": "にひゃくえんです。", "zh": "两百日元。"},
+            {"speaker": "A", "ja": "切符はどこで買えますか。", "kana": "きっぷはどこでかえますか。", "zh": "在哪里可以买票？"},
+            {"speaker": "B", "ja": "あちらの券売機で買えます。", "kana": "あちらのけんばいきでかえます。", "zh": "可以在那边的售票机购买。"},
+            {"speaker": "A", "ja": "分かりました。", "kana": "わかりました。", "zh": "明白了。"}
+          ]
+        },
+        {
+          "id": "transport_e03",
+          "title": "确认站台",
+          "scene": "游客想确认自己是否在正确的站台等车。",
+          "roles": {
+            "A": "游客",
+            "B": "工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "この電車は東京駅に行きますか。", "kana": "このでんしゃはとうきょうえきにいきますか。", "zh": "这班电车去东京站吗？"},
+            {"speaker": "B", "ja": "はい、行きます。", "kana": "はい、いきます。", "zh": "是的，会去。"},
+            {"speaker": "A", "ja": "何番線ですか。", "kana": "なんばんせんですか。", "zh": "是几号站台？"},
+            {"speaker": "B", "ja": "三番線です。", "kana": "さんばんせんです。", "zh": "三号站台。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "transport_h01",
+          "title": "询问换乘方法",
+          "scene": "游客需要换乘另一条线路，向工作人员确认路线。",
+          "roles": {
+            "A": "游客",
+            "B": "车站工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。ここから浅草駅まで行きたいのですが、どのように乗り換えればいいでしょうか。", "kana": "すみません。ここからあさくさえきまでいきたいのですが、どのようにのりかえればいいでしょうか。", "zh": "不好意思，我想从这里去浅草站，请问应该怎么换乘？"},
+            {"speaker": "B", "ja": "まず、この電車で上野駅まで行ってください。", "kana": "まず、このでんしゃでうえのえきまでいってください。", "zh": "首先，请乘坐这班电车到上野站。"},
+            {"speaker": "A", "ja": "上野駅で何線に乗り換えればいいですか。", "kana": "うえのえきでなにせんにのりかえればいいですか。", "zh": "到上野站后要换乘哪条线？"},
+            {"speaker": "B", "ja": "銀座線に乗り換えて、浅草方面の電車に乗ってください。", "kana": "ぎんざせんにのりかえて、あさくさほうめんのでんしゃにのってください。", "zh": "换乘银座线，乘坐往浅草方向的电车。"},
+            {"speaker": "A", "ja": "乗り換えに追加料金はかかりますか。", "kana": "のりかえについかりょうきんはかかりますか。", "zh": "换乘需要额外付费吗？"},
+            {"speaker": "B", "ja": "普通の乗車券であれば、目的地までの運賃に含まれています。", "kana": "ふつうのじょうしゃけんであれば、もくてきちまでのうんちんにふくまれています。", "zh": "如果是普通车票，费用已经包含在到目的地的车费里。"}
+          ]
+        },
+        {
+          "id": "transport_h02",
+          "title": "坐错电车后询问补救方法",
+          "scene": "游客发现自己坐错方向，向车站工作人员求助。",
+          "roles": {
+            "A": "游客",
+            "B": "车站工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。反対方向の電車に乗ってしまったようです。", "kana": "すみません。はんたいほうこうのでんしゃにのってしまったようです。", "zh": "不好意思，我好像坐了相反方向的电车。"},
+            {"speaker": "B", "ja": "どちらまで行く予定でしたか。", "kana": "どちらまでいくよていでしたか。", "zh": "您原本打算去哪里？"},
+            {"speaker": "A", "ja": "新宿駅まで行きたいです。", "kana": "しんじゅくえきまでいきたいです。", "zh": "我想去新宿站。"},
+            {"speaker": "B", "ja": "次の駅で降りて、向かい側のホームから戻る電車に乗ってください。", "kana": "つぎのえきでおりて、むかいがわのホームからもどるでんしゃにのってください。", "zh": "请在下一站下车，从对面的站台乘坐返回方向的电车。"},
+            {"speaker": "A", "ja": "追加で切符を買う必要はありますか。", "kana": "ついかできっぷをかうひつようはありますか。", "zh": "需要另外买票吗？"},
+            {"speaker": "B", "ja": "改札を出なければ、そのままで大丈夫です。", "kana": "かいさつをでなければ、そのままでだいじょうぶです。", "zh": "只要不出检票口，就不用另外买票。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "電車", "kana": "でんしゃ", "zh": "电车", "note": "日本城市交通中常用。"},
+        {"ja": "地下鉄", "kana": "ちかてつ", "zh": "地铁", "note": "地下鉄に乗る表示乘坐地铁。"},
+        {"ja": "乗り換え", "kana": "のりかえ", "zh": "换乘", "note": "乗り換えはどこですか表示在哪里换乘？"},
+        {"ja": "改札", "kana": "かいさつ", "zh": "检票口", "note": "改札口表示检票口。"},
+        {"ja": "ホーム", "kana": "ホーム", "zh": "站台", "note": "电车上下车的站台。"},
+        {"ja": "運賃", "kana": "うんちん", "zh": "车费", "note": "询问交通费用时使用。"}
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "问路与导航",
+      "category": "出行",
+      "description": "练习询问地点、方向、步行时间、地图和路线确认。",
+      "easy": [
+        {
+          "id": "directions_e01",
+          "title": "询问车站在哪里",
+          "scene": "游客在街上向路人询问最近的车站。",
+          "roles": {
+            "A": "游客",
+            "B": "路人"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。駅はどこですか。", "kana": "すみません。えきはどこですか。", "zh": "不好意思，车站在哪里？"},
+            {"speaker": "B", "ja": "まっすぐ行ってください。", "kana": "まっすぐいってください。", "zh": "请一直往前走。"},
+            {"speaker": "A", "ja": "どのくらいかかりますか。", "kana": "どのくらいかかりますか。", "zh": "大概要多久？"},
+            {"speaker": "B", "ja": "歩いて五分くらいです。", "kana": "あるいてごふんくらいです。", "zh": "步行大约五分钟。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        },
+        {
+          "id": "directions_e02",
+          "title": "确认左转还是右转",
+          "scene": "游客根据手机地图向路人确认方向。",
+          "roles": {
+            "A": "游客",
+            "B": "路人"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "ここを右に曲がりますか。", "kana": "ここをみぎにまがりますか。", "zh": "是在这里右转吗？"},
+            {"speaker": "B", "ja": "いいえ、左に曲がってください。", "kana": "いいえ、ひだりにまがってください。", "zh": "不，请在这里左转。"},
+            {"speaker": "A", "ja": "そのあと、まっすぐですか。", "kana": "そのあと、まっすぐですか。", "zh": "然后一直走吗？"},
+            {"speaker": "B", "ja": "はい、そうです。", "kana": "はい、そうです。", "zh": "对，就是这样。"},
+            {"speaker": "A", "ja": "分かりました。", "kana": "わかりました。", "zh": "明白了。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "directions_h01",
+          "title": "根据地图确认路线",
+          "scene": "游客拿着手机地图，请路人确认前往景点的路线。",
+          "roles": {
+            "A": "游客",
+            "B": "路人"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。この地図の場所に行きたいのですが、道が合っているか分からなくて。", "kana": "すみません。このちずのばしょにいきたいのですが、みちがあっているかわからなくて。", "zh": "不好意思，我想去地图上的这个地方，但不确定路线是否正确。"},
+            {"speaker": "B", "ja": "見せていただけますか。", "kana": "みせていただけますか。", "zh": "可以给我看一下吗？"},
+            {"speaker": "A", "ja": "はい、ここにあるお寺です。", "kana": "はい、ここにあるおてらです。", "zh": "好的，就是这里的这座寺庙。"},
+            {"speaker": "B", "ja": "今いる場所からですと、この道を十分ほど進んで、二つ目の信号を右に曲がります。", "kana": "いまいるばしょからですと、このみちをじゅっぷんほどすすんで、ふたつめのしんごうをみぎにまがります。", "zh": "从您现在的位置出发，沿这条路走大约十分钟，在第二个红绿灯右转。"},
+            {"speaker": "A", "ja": "右に曲がった後、目印になる建物はありますか。", "kana": "みぎにまがったあと、めじるしになるたてものはありますか。", "zh": "右转之后，有什么明显的建筑物可以作为标志吗？"},
+            {"speaker": "B", "ja": "大きなコンビニがありますので、その向かい側です。", "kana": "おおきなコンビニがありますので、そのむかいがわです。", "zh": "那里有一家大型便利店，目的地就在它对面。"},
+            {"speaker": "A", "ja": "よく分かりました。ご親切にありがとうございます。", "kana": "よくわかりました。ごしんせつにありがとうございます。", "zh": "我明白了。非常感谢您的热心帮助。"}
+          ]
+        },
+        {
+          "id": "directions_h02",
+          "title": "发现走错路后重新询问",
+          "scene": "游客发现自己走到了相反方向，向路人重新确认。",
+          "roles": {
+            "A": "游客",
+            "B": "路人"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "申し訳ありません。この辺りをしばらく歩いているのですが、目的地が見つかりません。", "kana": "もうしわけありません。このあたりをしばらくあるいているのですが、もくてきちがみつかりません。", "zh": "不好意思，我在这一带走了一会儿，但还是找不到目的地。"},
+            {"speaker": "B", "ja": "目的地の名前か住所は分かりますか。", "kana": "もくてきちのなまえかじゅうしょはわかりますか。", "zh": "您知道目的地的名称或地址吗？"},
+            {"speaker": "A", "ja": "この住所が書いてあります。", "kana": "このじゅうしょがかいてあります。", "zh": "这里写着地址。"},
+            {"speaker": "B", "ja": "ああ、こちらでしたら、今いる場所とは反対の方向です。", "kana": "ああ、こちらでしたら、いまいるばしょとははんたいのほうこうです。", "zh": "啊，如果是这里的话，方向和您现在的位置相反。"},
+            {"speaker": "A", "ja": "やはり反対に進んでいたんですね。どこまで戻ればいいでしょうか。", "kana": "やはりはんたいにすすんでいたんですね。どこまでもどればいいでしょうか。", "zh": "果然是走反了啊。我需要往回走到哪里？"},
+            {"speaker": "B", "ja": "大きな交差点まで戻って、駅の方向へ進んでください。", "kana": "おおきなこうさてんまでもどって、えきのほうこうへすすんでください。", "zh": "请先返回大十字路口，再朝车站的方向走。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "まっすぐ", "kana": "まっすぐ", "zh": "一直、笔直", "note": "まっすぐ行く表示直走。"},
+        {"ja": "右", "kana": "みぎ", "zh": "右边", "note": "右に曲がる表示右转。"},
+        {"ja": "左", "kana": "ひだり", "zh": "左边", "note": "左に曲がる表示左转。"},
+        {"ja": "曲がる", "kana": "まがる", "zh": "转弯", "note": "道を曲がる表示转弯。"},
+        {"ja": "交差点", "kana": "こうさてん", "zh": "十字路口", "note": "大きな交差点表示大型路口。"},
+        {"ja": "目印", "kana": "めじるし", "zh": "标志、参照物", "note": "问路时可询问明显建筑。"}
+      ]
+    },
+    {
+      "id": "sightseeing",
+      "title": "观光景点与门票",
+      "category": "观光",
+      "description": "练习购买门票、询问开放时间、拍照规定、寄存物品和景点介绍。",
+      "easy": [
+        {
+          "id": "sightseeing_e01",
+          "title": "购买景点门票",
+          "scene": "游客在景点售票处购买门票。",
+          "roles": {
+            "A": "游客",
+            "B": "售票员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "大人二枚お願いします。", "kana": "おとなにまいおねがいします。", "zh": "请给我两张成人票。"},
+            {"speaker": "B", "ja": "二千円になります。", "kana": "にせんえんになります。", "zh": "一共两千日元。"},
+            {"speaker": "A", "ja": "何時まで入れますか。", "kana": "なんじまではいれますか。", "zh": "最晚几点可以入场？"},
+            {"speaker": "B", "ja": "午後四時までです。", "kana": "ごごよじまでです。", "zh": "到下午四点。"},
+            {"speaker": "A", "ja": "分かりました。ありがとうございます。", "kana": "わかりました。ありがとうございます。", "zh": "明白了，谢谢。"}
+          ]
+        },
+        {
+          "id": "sightseeing_e02",
+          "title": "询问能否拍照",
+          "scene": "游客在景点内想拍摄照片。",
+          "roles": {
+            "A": "游客",
+            "B": "工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "ここで写真を撮ってもいいですか。", "kana": "ここでしゃしんをとってもいいですか。", "zh": "可以在这里拍照吗？"},
+            {"speaker": "B", "ja": "はい、写真撮影は大丈夫です。", "kana": "はい、しゃしんさつえいはだいじょうぶです。", "zh": "可以，这里允许拍照。"},
+            {"speaker": "A", "ja": "動画も撮れますか。", "kana": "どうがもとれますか。", "zh": "也可以拍视频吗？"},
+            {"speaker": "B", "ja": "申し訳ありませんが、動画は禁止です。", "kana": "もうしわけありませんが、どうがはきんしです。", "zh": "不好意思，这里禁止拍视频。"},
+            {"speaker": "A", "ja": "分かりました。", "kana": "わかりました。", "zh": "明白了。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "sightseeing_h01",
+          "title": "询问景点开放时间和参观安排",
+          "scene": "游客向景点工作人员了解开放时间和参观建议。",
+          "roles": {
+            "A": "游客",
+            "B": "景点工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "こちらの施設を見学したいのですが、最終入場は何時まででしょうか。", "kana": "こちらのしせつをけんがくしたいのですが、さいしゅうにゅうじょうはなんじまででしょうか。", "zh": "我想参观这个设施，请问最晚几点可以入场？"},
+            {"speaker": "B", "ja": "最終入場は午後四時半です。閉館は午後五時になります。", "kana": "さいしゅうにゅうじょうはごごよじはんです。へいかんはごごごじになります。", "zh": "最晚入场时间是下午四点半，下午五点闭馆。"},
+            {"speaker": "A", "ja": "全部見て回るには、どのくらい時間がかかりますか。", "kana": "ぜんぶみてまわるには、どのくらいじかんがかかりますか。", "zh": "如果全部参观一遍，大概需要多长时间？"},
+            {"speaker": "B", "ja": "通常は一時間から一時間半ほどです。", "kana": "つうじょうはいちじかんからいちじかんはんほどです。", "zh": "通常需要一个小时到一个半小时左右。"},
+            {"speaker": "A", "ja": "初めて来た人におすすめの展示はありますか。", "kana": "はじめてきたひとにおすすめのてんじはありますか。", "zh": "有没有推荐给第一次来参观者的展览？"},
+            {"speaker": "B", "ja": "入口から入ってすぐの特別展示がおすすめです。", "kana": "いりぐちからはいってすぐのとくべつてんじがおすすめです。", "zh": "推荐入口进去后不远处的特别展览。"}
+          ]
+        },
+        {
+          "id": "sightseeing_h02",
+          "title": "请工作人员帮忙拍照",
+          "scene": "两位游客希望工作人员帮忙拍一张合照。",
+          "roles": {
+            "A": "游客",
+            "B": "工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "お忙しいところすみません。写真を撮っていただけませんか。", "kana": "おいそがしいところすみません。しゃしんをとっていただけませんか。", "zh": "不好意思，打扰您工作了。可以帮我们拍张照片吗？"},
+            {"speaker": "B", "ja": "はい、大丈夫ですよ。カメラをお預かりします。", "kana": "はい、だいじょうぶですよ。カメラをおあずかりします。", "zh": "可以，没问题。我来帮您拿相机。"},
+            {"speaker": "A", "ja": "ありがとうございます。二人が入るように撮っていただけますか。", "kana": "ありがとうございます。ふたりがはいるようにとっていただけますか。", "zh": "谢谢。可以把我们两个人都拍进去吗？"},
+            {"speaker": "B", "ja": "もちろんです。では、こちらに並んでください。", "kana": "もちろんです。では、こちらにならんでください。", "zh": "当然可以。那么请站在这里。"},
+            {"speaker": "A", "ja": "はい、お願いします。", "kana": "はい、おねがいします。", "zh": "好的，麻烦您了。"},
+            {"speaker": "B", "ja": "撮れました。確認してみてください。", "kana": "とれました。かくにんしてみてください。", "zh": "拍好了，请确认一下。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "入場券", "kana": "にゅうじょうけん", "zh": "入场券", "note": "景点门票的一种说法。"},
+        {"ja": "最終入場", "kana": "さいしゅうにゅうじょう", "zh": "最晚入场时间", "note": "确认景点最晚入场时间。"},
+        {"ja": "閉館", "kana": "へいかん", "zh": "闭馆", "note": "施設が閉館する表示设施闭馆。"},
+        {"ja": "見学", "kana": "けんがく", "zh": "参观", "note": "施設を見学する表示参观设施。"},
+        {"ja": "展示", "kana": "てんじ", "zh": "展览、展示", "note": "特别展览可说特別展示。"},
+        {"ja": "撮影", "kana": "さつえい", "zh": "拍摄", "note": "写真撮影表示拍照。"}
+      ]
+    },
+    {
+      "id": "onsen",
+      "title": "温泉与公共澡堂",
+      "category": "体验活动",
+      "description": "练习询问温泉规则、毛巾、入浴费用、储物柜和设施使用方法。",
+      "easy": [
+        {
+          "id": "onsen_e01",
+          "title": "询问温泉费用",
+          "scene": "游客在温泉前台询问入浴费用。",
+          "roles": {
+            "A": "游客",
+            "B": "前台人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "入浴料金はいくらですか。", "kana": "にゅうよくりょうきんはいくらですか。", "zh": "入浴费用是多少？"},
+            {"speaker": "B", "ja": "大人は千円です。", "kana": "おとなはせんえんです。", "zh": "成人一千日元。"},
+            {"speaker": "A", "ja": "タオルはありますか。", "kana": "タオルはありますか。", "zh": "有毛巾吗？"},
+            {"speaker": "B", "ja": "はい、貸し出しています。", "kana": "はい、かしだしています。", "zh": "有的，可以租借。"},
+            {"speaker": "A", "ja": "一枚お願いします。", "kana": "いちまいおねがいします。", "zh": "请给我一条。"}
+          ]
+        },
+        {
+          "id": "onsen_e02",
+          "title": "询问更衣室在哪里",
+          "scene": "游客进入温泉设施后寻找更衣室。",
+          "roles": {
+            "A": "游客",
+            "B": "工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。脱衣所はどこですか。", "kana": "すみません。だついじょはどこですか。", "zh": "不好意思，更衣室在哪里？"},
+            {"speaker": "B", "ja": "右側にございます。", "kana": "みぎがわにございます。", "zh": "在右手边。"},
+            {"speaker": "A", "ja": "ロッカーは無料ですか。", "kana": "ロッカーはむりょうですか。", "zh": "储物柜是免费的吗？"},
+            {"speaker": "B", "ja": "はい、無料でご利用いただけます。", "kana": "はい、むりょうでごりよういただけます。", "zh": "是的，可以免费使用。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "onsen_h01",
+          "title": "询问温泉入浴规则",
+          "scene": "第一次体验日本温泉的游客向工作人员确认注意事项。",
+          "roles": {
+            "A": "游客",
+            "B": "温泉工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "初めて日本の温泉を利用するのですが、入浴する前に気をつけることはありますか。", "kana": "はじめてにほんのおんせんをりようするのですが、にゅうよくするまえにきをつけることはありますか。", "zh": "我第一次使用日本温泉，入浴前有什么需要注意的事情吗？"},
+            {"speaker": "B", "ja": "浴槽に入る前に、体を洗ってからお入りください。", "kana": "よくそうにはいるまえに、からだをあらってからおはいりください。", "zh": "进入浴池前，请先清洗身体。"},
+            {"speaker": "A", "ja": "タオルを浴槽に入れても大丈夫ですか。", "kana": "タオルをよくそうにいれてもだいじょうぶですか。", "zh": "可以把毛巾放进浴池里吗？"},
+            {"speaker": "B", "ja": "タオルは浴槽に入れず、外に置いてください。", "kana": "タオルはよくそうにいれず、そとにおいてください。", "zh": "请不要把毛巾放进浴池，放在外面即可。"},
+            {"speaker": "A", "ja": "分かりました。アクセサリーは外したほうがいいですか。", "kana": "わかりました。アクセサリーははずしたほうがいいですか。", "zh": "明白了。首饰最好取下来吗？"},
+            {"speaker": "B", "ja": "はい。紛失や変色を防ぐため、外しておくことをおすすめします。", "kana": "はい。ふんしつやへんしょくをふせぐため、はずしておくことをおすすめします。", "zh": "是的。为了防止遗失或变色，建议您先取下来。"}
+          ]
+        },
+        {
+          "id": "onsen_h02",
+          "title": "询问纹身规定",
+          "scene": "游客想确认温泉设施是否允许有纹身的人入浴。",
+          "roles": {
+            "A": "游客",
+            "B": "前台工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "こちらの温泉は、タトゥーがあっても利用できますか。", "kana": "こちらのおんせんは、タトゥーがあってもりようできますか。", "zh": "请问这家温泉允许有纹身的人使用吗？"},
+            {"speaker": "B", "ja": "施設によって規則が異なりますので、確認いたします。", "kana": "しせつによってきそくがことなりますので、かくにんいたします。", "zh": "不同设施的规定不同，我帮您确认一下。"},
+            {"speaker": "A", "ja": "小さなものでも利用できない場合がありますか。", "kana": "ちいさなものでもりようできないばあいがありますか。", "zh": "即使是很小的纹身，也可能不能使用吗？"},
+            {"speaker": "B", "ja": "当館では、一定の大きさまでカバーシールで隠していただければ利用可能です。", "kana": "とうかんでは、いっていのおおきさまでカバーシールでかくしていただければりようかのうです。", "zh": "本馆允许使用遮盖贴纸遮住一定大小范围内的纹身后入浴。"},
+            {"speaker": "A", "ja": "カバーシールは受付で購入できますか。", "kana": "カバーシールはうけつけでこうにゅうできますか。", "zh": "遮盖贴纸可以在前台购买吗？"},
+            {"speaker": "B", "ja": "はい。受付で販売しております。", "kana": "はい。うけつけではんばいしております。", "zh": "可以，前台有售。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "温泉", "kana": "おんせん", "zh": "温泉", "note": "日本旅行常见体验。"},
+        {"ja": "入浴", "kana": "にゅうよく", "zh": "入浴", "note": "入浴料金表示入浴费用。"},
+        {"ja": "脱衣所", "kana": "だついじょ", "zh": "更衣室", "note": "进入浴场前更换衣物的地方。"},
+        {"ja": "浴槽", "kana": "よくそう", "zh": "浴池", "note": "温泉或浴室中的泡澡池。"},
+        {"ja": "貸し出し", "kana": "かしだし", "zh": "出租、租借", "note": "タオルの貸し出し表示毛巾租借。"},
+        {"ja": "規則", "kana": "きそく", "zh": "规定", "note": "施設の規則表示设施规定。"}
+      ]
+    },
+    {
+      "id": "emergency",
+      "title": "紧急情况与遗失物品",
+      "category": "紧急沟通",
+      "description": "练习寻求紧急帮助、描述遗失物品、联系警察和说明身体不适。",
+      "easy": [
+        {
+          "id": "emergency_e01",
+          "title": "东西丢了",
+          "scene": "游客发现自己的钱包不见了，向工作人员求助。",
+          "roles": {
+            "A": "游客",
+            "B": "工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。財布をなくしました。", "kana": "すみません。さいふをなくしました。", "zh": "不好意思，我把钱包弄丢了。"},
+            {"speaker": "B", "ja": "どこでなくしましたか。", "kana": "どこでなくしましたか。", "zh": "您在哪里丢的？"},
+            {"speaker": "A", "ja": "たぶん駅でなくしました。", "kana": "たぶんえきでなくしました。", "zh": "可能是在车站丢的。"},
+            {"speaker": "B", "ja": "どんな財布ですか。", "kana": "どんなさいふですか。", "zh": "钱包是什么样子的？"},
+            {"speaker": "A", "ja": "黒い財布です。", "kana": "くろいさいふです。", "zh": "是一个黑色钱包。"},
+            {"speaker": "B", "ja": "確認してみます。", "kana": "かくにんしてみます。", "zh": "我帮您确认一下。"}
+          ]
+        },
+        {
+          "id": "emergency_e02",
+          "title": "身体不舒服",
+          "scene": "游客在酒店向工作人员说明自己身体不适。",
+          "roles": {
+            "A": "游客",
+            "B": "酒店工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。気分が悪いです。", "kana": "すみません。きぶんがわるいです。", "zh": "不好意思，我觉得不舒服。"},
+            {"speaker": "B", "ja": "大丈夫ですか。", "kana": "だいじょうぶですか。", "zh": "您还好吗？"},
+            {"speaker": "A", "ja": "少し休みたいです。", "kana": "すこしやすみたいです。", "zh": "我想休息一下。"},
+            {"speaker": "B", "ja": "水をお持ちしましょうか。", "kana": "みずをおもちしましょうか。", "zh": "需要我给您拿点水吗？"},
+            {"speaker": "A", "ja": "はい、お願いします。", "kana": "はい、おねがいします。", "zh": "好的，麻烦您了。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "emergency_h01",
+          "title": "向警察说明遗失物品",
+          "scene": "游客到警察岗亭说明手机遗失的情况。",
+          "roles": {
+            "A": "游客",
+            "B": "警察"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。携帯電話をなくしてしまったので、届け出をしたいのですが。", "kana": "すみません。けいたいでんわをなくしてしまったので、とどけでをしたいのですが。", "zh": "不好意思，我把手机弄丢了，想登记报失。"},
+            {"speaker": "B", "ja": "分かりました。最後に携帯電話を確認したのはいつですか。", "kana": "わかりました。さいごにけいたいでんわをかくにんしたのはいつですか。", "zh": "好的。您最后一次确认手机还在是什么时候？"},
+            {"speaker": "A", "ja": "一時間ほど前に、駅の近くで使ったと思います。", "kana": "いちじかんほどまえに、えきのちかくでつかったとおもいます。", "zh": "我想大约一小时前，在车站附近用过。"},
+            {"speaker": "B", "ja": "携帯電話の色や機種を教えてください。", "kana": "けいたいでんわのいろやきしゅをおしえてください。", "zh": "请告诉我手机的颜色和型号。"},
+            {"speaker": "A", "ja": "黒いスマートフォンで、青いケースを付けています。", "kana": "くろいスマートフォンで、あおいケースをつけています。", "zh": "是一部黑色智能手机，套着蓝色手机壳。"},
+            {"speaker": "B", "ja": "連絡先を記入していただければ、見つかった際にご連絡します。", "kana": "れんらくさきをきにゅうしていただければ、みつかったさいにごれんらくします。", "zh": "请填写您的联系方式，如果找到了，我们会联系您。"}
+          ]
+        },
+        {
+          "id": "emergency_h02",
+          "title": "请求紧急帮助",
+          "scene": "游客发现同行者受伤，向附近工作人员求助。",
+          "roles": {
+            "A": "游客",
+            "B": "附近工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません、助けてください。友人が転んでけがをしました。", "kana": "すみません、たすけてください。ゆうじんがころんでけがをしました。", "zh": "不好意思，请帮帮我们。我朋友摔倒受伤了。"},
+            {"speaker": "B", "ja": "大丈夫ですか。意識はありますか。", "kana": "だいじょうぶですか。いしきはありますか。", "zh": "情况怎么样？他/她有意识吗？"},
+            {"speaker": "A", "ja": "はい、意識はありますが、足が痛いと言っています。", "kana": "はい、いしきはありますが、あしがいたいといっています。", "zh": "有意识，但是他说腿很痛。"},
+            {"speaker": "B", "ja": "無理に動かさず、救急車を呼びましょう。", "kana": "むりにうごかさず、きゅうきゅうしゃをよびましょう。", "zh": "不要勉强移动他，我们叫救护车吧。"},
+            {"speaker": "A", "ja": "お願いします。場所はこの住所です。", "kana": "おねがいします。ばしょはこのじゅうしょです。", "zh": "拜托了。地点是这个地址。"},
+            {"speaker": "B", "ja": "分かりました。救急車を呼びますので、ここでお待ちください。", "kana": "わかりました。きゅうきゅうしゃをよびますので、ここでおまちください。", "zh": "明白了。我现在呼叫救护车，请在这里等候。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "財布", "kana": "さいふ", "zh": "钱包", "note": "遗失物品时常用。"},
+        {"ja": "なくす", "kana": "なくす", "zh": "弄丢", "note": "財布をなくす表示弄丢钱包。"},
+        {"ja": "届け出", "kana": "とどけで", "zh": "申报、报失", "note": "向警察登记遗失物品。"},
+        {"ja": "けが", "kana": "けが", "zh": "受伤", "note": "けがをしました表示受伤了。"},
+        {"ja": "救急車", "kana": "きゅうきゅうしゃ", "zh": "救护车", "note": "紧急医疗情况使用。"},
+        {"ja": "連絡先", "kana": "れんらくさき", "zh": "联系方式", "note": "填写电话或其他联系信息。"}
+      ]
+    },
+    {
+      "id": "convenience",
+      "title": "便利店与自动售货机",
+      "category": "日常购物",
+      "description": "练习便利店结账、加热便当、购买饮料、询问商品位置和使用自动售货机。",
+      "easy": [
+        {
+          "id": "convenience_e01",
+          "title": "购买便当",
+          "scene": "顾客在便利店购买便当。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "このお弁当をください。", "kana": "このおべんとうをください。", "zh": "请给我这个便当。"},
+            {"speaker": "B", "ja": "温めますか。", "kana": "あたためますか。", "zh": "需要加热吗？"},
+            {"speaker": "A", "ja": "はい、お願いします。", "kana": "はい、おねがいします。", "zh": "需要，麻烦您了。"},
+            {"speaker": "B", "ja": "袋はご利用ですか。", "kana": "ふくろはごりようですか。", "zh": "需要购物袋吗？"},
+            {"speaker": "A", "ja": "いいえ、大丈夫です。", "kana": "いいえ、だいじょうぶです。", "zh": "不用了，没关系。"}
+          ]
+        },
+        {
+          "id": "convenience_e02",
+          "title": "询问商品在哪里",
+          "scene": "顾客想购买充电线，向店员询问位置。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "充電ケーブルはありますか。", "kana": "じゅうでんケーブルはありますか。", "zh": "有充电线吗？"},
+            {"speaker": "B", "ja": "はい、あちらの棚にあります。", "kana": "はい、あちらのたなにあります。", "zh": "有的，在那边的货架上。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"},
+            {"speaker": "B", "ja": "ほかにお探しのものはありますか。", "kana": "ほかにおさがしのものはありますか。", "zh": "您还需要找其他东西吗？"},
+            {"speaker": "A", "ja": "大丈夫です。", "kana": "だいじょうぶです。", "zh": "不用了。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "convenience_h01",
+          "title": "询问便当加热和餐具",
+          "scene": "顾客购买便当、饮料，并询问是否提供餐具。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "こちらのお弁当とお茶を一つずつお願いします。", "kana": "こちらのおべんとうとおちゃをひとつずつおねがいします。", "zh": "请给我这个便当和一瓶茶，各一份。"},
+            {"speaker": "B", "ja": "お弁当は温めますか。", "kana": "おべんとうはあたためますか。", "zh": "便当需要加热吗？"},
+            {"speaker": "A", "ja": "はい、お願いします。あと、お箸も付けていただけますか。", "kana": "はい、おねがいします。あと、おはしもつけていただけますか。", "zh": "需要，麻烦您了。另外可以给我一双筷子吗？"},
+            {"speaker": "B", "ja": "かしこまりました。スプーンも必要でしょうか。", "kana": "かしこまりました。スプーンもひつようでしょうか。", "zh": "好的。还需要勺子吗？"},
+            {"speaker": "A", "ja": "いいえ、箸だけで大丈夫です。", "kana": "いいえ、はしだけでだいじょうぶです。", "zh": "不用了，只有筷子就可以。"},
+            {"speaker": "B", "ja": "お会計は七百八十円です。", "kana": "おかいけいはななひゃくはちじゅうえんです。", "zh": "一共780日元。"}
+          ]
+        },
+        {
+          "id": "convenience_h02",
+          "title": "自动售货机无法使用",
+          "scene": "游客使用自动售货机时遇到问题，向附近的人求助。",
+          "roles": {
+            "A": "游客",
+            "B": "路人"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。この自動販売機の使い方がよく分からないのですが。", "kana": "すみません。このじどうはんばいきのつかいかたがよくわからないのですが。", "zh": "不好意思，我不太会使用这台自动售货机。"},
+            {"speaker": "B", "ja": "どの商品を買いたいですか。", "kana": "どのしょうひんをかいたいですか。", "zh": "您想买哪种商品？"},
+            {"speaker": "A", "ja": "この水を買いたいのですが、お金を入れても反応しません。", "kana": "このみずをかいたいのですが、おかねをいれてもはんのうしません。", "zh": "我想买这瓶水，但是投币后没有反应。"},
+            {"speaker": "B", "ja": "先に商品を選んでから、お金を入れてみてください。", "kana": "さきにしょうひんをえらんでから、おかねをいれてみてください。", "zh": "请先选择商品，再试着投币。"},
+            {"speaker": "A", "ja": "なるほど。今度は買えました。ありがとうございます。", "kana": "なるほど。こんどはかえました。ありがとうございます。", "zh": "原来如此。这次买到了，谢谢您。"},
+            {"speaker": "B", "ja": "よかったですね。", "kana": "よかったですね。", "zh": "那太好了。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "お弁当", "kana": "おべんとう", "zh": "便当", "note": "便利店常见商品。"},
+        {"ja": "温める", "kana": "あたためる", "zh": "加热", "note": "温めますか是店员常问的话。"},
+        {"ja": "箸", "kana": "はし", "zh": "筷子", "note": "お箸をください表示请给我筷子。"},
+        {"ja": "棚", "kana": "たな", "zh": "货架", "note": "商品摆放的位置。"},
+        {"ja": "自動販売機", "kana": "じどうはんばいき", "zh": "自动售货机", "note": "日本街头很常见。"},
+        {"ja": "使い方", "kana": "つかいかた", "zh": "使用方法", "note": "使い方が分かりません表示不知道怎么用。"}
+      ]
+    },
+    {
+      "id": "luggage",
+      "title": "行李寄存、快递与邮局",
+      "category": "旅行服务",
+      "description": "练习寄存行李、使用投币储物柜、寄送行李和邮寄明信片。",
+      "easy": [
+        {
+          "id": "luggage_e01",
+          "title": "寄存行李",
+          "scene": "游客到酒店询问能否寄存行李。",
+          "roles": {
+            "A": "游客",
+            "B": "酒店工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "荷物を預けてもいいですか。", "kana": "にもつをあずけてもいいですか。", "zh": "可以寄存行李吗？"},
+            {"speaker": "B", "ja": "はい、お預かりできます。", "kana": "はい、おあずかりできます。", "zh": "可以，我们可以帮您保管。"},
+            {"speaker": "A", "ja": "何時まで預けられますか。", "kana": "なんじまであずけられますか。", "zh": "可以寄存到几点？"},
+            {"speaker": "B", "ja": "夜十時までです。", "kana": "よるじゅうじまでです。", "zh": "晚上十点之前。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        },
+        {
+          "id": "luggage_e02",
+          "title": "询问储物柜",
+          "scene": "游客在车站寻找可以寄存行李的储物柜。",
+          "roles": {
+            "A": "游客",
+            "B": "车站工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "コインロッカーはどこですか。", "kana": "コインロッカーはどこですか。", "zh": "投币储物柜在哪里？"},
+            {"speaker": "B", "ja": "改札の外にあります。", "kana": "かいさつのそとにあります。", "zh": "在检票口外面。"},
+            {"speaker": "A", "ja": "大きいロッカーもありますか。", "kana": "おおきいロッカーもありますか。", "zh": "也有大型储物柜吗？"},
+            {"speaker": "B", "ja": "はい、奥にあります。", "kana": "はい、おくにあります。", "zh": "有的，在里面。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "luggage_h01",
+          "title": "将行李寄送到酒店",
+          "scene": "游客在机场服务柜台咨询将行李寄送到酒店。",
+          "roles": {
+            "A": "游客",
+            "B": "配送服务人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "このスーツケースを宿泊先のホテルまで送っていただきたいのですが。", "kana": "このスーツケースをしゅくはくさきのホテルまでおくっていただきたいのですが。", "zh": "我想把这个行李箱寄送到我入住的酒店。"},
+            {"speaker": "B", "ja": "承知しました。ホテルの住所とお名前を確認させてください。", "kana": "しょうちしました。ホテルのじゅうしょとおなまえをかくにんさせてください。", "zh": "明白了。请让我确认酒店地址和您的姓名。"},
+            {"speaker": "A", "ja": "こちらがホテルの予約確認書です。", "kana": "こちらがホテルのよやくかくにんしょです。", "zh": "这是酒店的预订确认单。"},
+            {"speaker": "B", "ja": "ありがとうございます。お届けは明日の午後になる予定です。", "kana": "ありがとうございます。おとどけはあしたのごごになるよていです。", "zh": "谢谢。预计明天下午送达。"},
+            {"speaker": "A", "ja": "今日中に受け取ることは難しいでしょうか。", "kana": "きょうじゅうにうけとることはむずかしいでしょうか。", "zh": "今天之内送到会比较困难吗？"},
+            {"speaker": "B", "ja": "通常の配送では難しいですが、到着予定を確認することはできます。", "kana": "つうじょうのはいそうではむずかしいですが、とうちゃくよていをかくにんすることはできます。", "zh": "普通配送可能比较困难，但我们可以帮您确认预计送达时间。"}
+          ]
+        },
+        {
+          "id": "luggage_h02",
+          "title": "在邮局寄明信片",
+          "scene": "游客在邮局询问如何寄送明信片到国外。",
+          "roles": {
+            "A": "游客",
+            "B": "邮局工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "このはがきを海外に送りたいのですが、切手はいくらですか。", "kana": "このはがきをかいがいにおくりたいのですが、きってはいくらですか。", "zh": "我想把这张明信片寄到国外，请问邮票多少钱？"},
+            {"speaker": "B", "ja": "送り先の国によって料金が異なります。どちらの国ですか。", "kana": "おくりさきのくによってりょうきんがことなります。どちらのくにですか。", "zh": "费用会根据目的国家不同而变化。请问寄到哪个国家？"},
+            {"speaker": "A", "ja": "中国に送りたいです。", "kana": "ちゅうごくにおくりたいです。", "zh": "我想寄到中国。"},
+            {"speaker": "B", "ja": "それでしたら、こちらの国際郵便用の切手をご利用ください。", "kana": "それでしたら、こちらのこくさいゆうびんようのきってをごりようください。", "zh": "那么请使用这款国际邮件邮票。"},
+            {"speaker": "A", "ja": "ポストに入れれば大丈夫ですか。", "kana": "ポストにいれればだいじょうぶですか。", "zh": "投进邮筒就可以了吗？"},
+            {"speaker": "B", "ja": "はい。宛先をはっきり書いてから投函してください。", "kana": "はい。あてさきをはっきりかいてからとうかんしてください。", "zh": "是的，请清楚写好收件地址后再投递。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "荷物", "kana": "にもつ", "zh": "行李", "note": "旅行中常用词。"},
+        {"ja": "預ける", "kana": "あずける", "zh": "寄存、托管", "note": "荷物を預ける表示寄存行李。"},
+        {"ja": "コインロッカー", "kana": "コインロッカー", "zh": "投币储物柜", "note": "车站和景点常见。"},
+        {"ja": "配送", "kana": "はいそう", "zh": "配送", "note": "行李寄送服务常用。"},
+        {"ja": "はがき", "kana": "はがき", "zh": "明信片", "note": "寄明信片时使用。"},
+        {"ja": "切手", "kana": "きって", "zh": "邮票", "note": "购买邮票时使用。"}
+      ]
+    },
+    {
+      "id": "taxi",
+      "title": "出租车与交通接送",
+      "category": "交通",
+      "description": "练习告诉司机目的地、确认路线、询问车费和处理下车付款。",
+      "easy": [
+        {
+          "id": "taxi_e01",
+          "title": "告诉司机目的地",
+          "scene": "游客上出租车后告诉司机要去的酒店。",
+          "roles": {
+            "A": "乘客",
+            "B": "出租车司机"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "東京駅までお願いします。", "kana": "とうきょうえきまでおねがいします。", "zh": "请送我到东京站。"},
+            {"speaker": "B", "ja": "かしこまりました。", "kana": "かしこまりました。", "zh": "好的。"},
+            {"speaker": "A", "ja": "どのくらいかかりますか。", "kana": "どのくらいかかりますか。", "zh": "大概需要多久？"},
+            {"speaker": "B", "ja": "二十分くらいです。", "kana": "にじゅっぷんくらいです。", "zh": "大约二十分钟。"},
+            {"speaker": "A", "ja": "分かりました。", "kana": "わかりました。", "zh": "明白了。"}
+          ]
+        },
+        {
+          "id": "taxi_e02",
+          "title": "到达后付款",
+          "scene": "出租车到达目的地，乘客准备付款。",
+          "roles": {
+            "A": "乘客",
+            "B": "司机"
+          },
+          "turns": [
+            {"speaker": "B", "ja": "到着しました。", "kana": "とうちゃくしました。", "zh": "已经到了。"},
+            {"speaker": "A", "ja": "いくらですか。", "kana": "いくらですか。", "zh": "多少钱？"},
+            {"speaker": "B", "ja": "三千二百円です。", "kana": "さんぜんにひゃくえんです。", "zh": "三千两百日元。"},
+            {"speaker": "A", "ja": "カードで払えますか。", "kana": "カードではらえますか。", "zh": "可以刷卡吗？"},
+            {"speaker": "B", "ja": "はい、大丈夫です。", "kana": "はい、だいじょうぶです。", "zh": "可以，没问题。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "taxi_h01",
+          "title": "向司机说明具体地址",
+          "scene": "游客无法准确说出目的地名称，向司机出示地址。",
+          "roles": {
+            "A": "乘客",
+            "B": "出租车司机"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。この住所までお願いしたいのですが。", "kana": "すみません。このじゅうしょまでおねがいしたいのですが。", "zh": "不好意思，我想去这个地址。"},
+            {"speaker": "B", "ja": "かしこまりました。こちらの住所で間違いありませんか。", "kana": "かしこまりました。こちらのじゅうしょでまちがいありませんか。", "zh": "好的。请问是这个地址没错吗？"},
+            {"speaker": "A", "ja": "はい。ホテルの入口まで行っていただけますか。", "kana": "はい。ホテルのいりぐちまでいっていただけますか。", "zh": "是的。可以送到酒店入口吗？"},
+            {"speaker": "B", "ja": "承知しました。道路の状況によっては少し時間がかかるかもしれません。", "kana": "しょうちしました。どうろのじょうきょうによってはすこしじかんがかかるかもしれません。", "zh": "明白了。根据道路状况，可能会花一点时间。"},
+            {"speaker": "A", "ja": "急いでいませんので、安全運転でお願いします。", "kana": "いそいでいませんので、あんぜんうんてんでおねがいします。", "zh": "我不赶时间，请安全驾驶就好。"},
+            {"speaker": "B", "ja": "ありがとうございます。それでは出発いたします。", "kana": "ありがとうございます。それではしゅっぱついたします。", "zh": "谢谢。那么我们出发了。"}
+          ]
+        },
+        {
+          "id": "taxi_h02",
+          "title": "途中希望停车",
+          "scene": "乘客想在途中短暂停车，向司机提出请求。",
+          "roles": {
+            "A": "乘客",
+            "B": "出租车司机"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。少し先のコンビニの前で止めていただけますか。", "kana": "すみません。すこしさきのコンビニのまえでとめていただけますか。", "zh": "不好意思，可以在前面一点的便利店门口停一下吗？"},
+            {"speaker": "B", "ja": "かしこまりました。あちらのコンビニの前でよろしいですか。", "kana": "かしこまりました。あちらのコンビニのまえでよろしいですか。", "zh": "好的。是那边那家便利店门口吗？"},
+            {"speaker": "A", "ja": "はい、そこでお願いします。少しだけ買い物をしたいです。", "kana": "はい、そこでおねがいします。すこしだけかいものをしたいです。", "zh": "是的，麻烦在那里停一下。我想买一点东西。"},
+            {"speaker": "B", "ja": "分かりました。安全な場所に停車します。", "kana": "わかりました。あんぜんなばしょにていしゃします。", "zh": "明白了。我会在安全的地方停车。"},
+            {"speaker": "A", "ja": "ありがとうございます。すぐ戻ります。", "kana": "ありがとうございます。すぐもどります。", "zh": "谢谢，我马上回来。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "目的地", "kana": "もくてきち", "zh": "目的地", "note": "告诉司机目的地时使用。"},
+        {"ja": "住所", "kana": "じゅうしょ", "zh": "地址", "note": "可以直接向司机出示地址。"},
+        {"ja": "到着", "kana": "とうちゃく", "zh": "到达", "note": "到着しました表示已经到达。"},
+        {"ja": "料金", "kana": "りょうきん", "zh": "费用", "note": "交通费用或服务费用。"},
+        {"ja": "停車", "kana": "ていしゃ", "zh": "停车", "note": "安全な場所に停車する表示在安全地点停车。"},
+        {"ja": "安全運転", "kana": "あんぜんうんてん", "zh": "安全驾驶", "note": "请求司机注意安全时使用。"}
+      ]
+    },
+    {
+      "id": "cafe",
+      "title": "咖啡馆与餐厅预约",
+      "category": "餐饮",
+      "description": "练习预订座位、确认人数、选择座位、点咖啡和询问是否可以打包。",
+      "easy": [
+        {
+          "id": "cafe_e01",
+          "title": "询问咖啡馆座位",
+          "scene": "两位顾客走进咖啡馆。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "二人ですが、空いている席はありますか。", "kana": "ふたりですが、あいているせきはありますか。", "zh": "我们两个人，有空位吗？"},
+            {"speaker": "B", "ja": "はい、窓側の席が空いています。", "kana": "はい、まどがわのせきがあいています。", "zh": "有的，靠窗的座位空着。"},
+            {"speaker": "A", "ja": "そこに座ってもいいですか。", "kana": "そこにすわってもいいですか。", "zh": "我们可以坐那里吗？"},
+            {"speaker": "B", "ja": "もちろんです。こちらへどうぞ。", "kana": "もちろんです。こちらへどうぞ。", "zh": "当然可以，请往这边走。"}
+          ]
+        },
+        {
+          "id": "cafe_e02",
+          "title": "点咖啡",
+          "scene": "顾客在咖啡馆点饮料。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "B", "ja": "ご注文はお決まりですか。", "kana": "ごちゅうもんはおきまりですか。", "zh": "您决定好要点什么了吗？"},
+            {"speaker": "A", "ja": "アイスコーヒーを一つお願いします。", "kana": "アイスコーヒーをひとつおねがいします。", "zh": "请给我一杯冰咖啡。"},
+            {"speaker": "B", "ja": "サイズはいかがなさいますか。", "kana": "サイズはいかがなさいますか。", "zh": "您需要什么尺寸？"},
+            {"speaker": "A", "ja": "Mサイズでお願いします。", "kana": "エムサイズでおねがいします。", "zh": "请给我中杯。"},
+            {"speaker": "B", "ja": "かしこまりました。", "kana": "かしこまりました。", "zh": "好的。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "cafe_h01",
+          "title": "电话预约餐厅",
+          "scene": "顾客打电话预约两个人的晚餐座位。",
+          "roles": {
+            "A": "顾客",
+            "B": "餐厅接待人员"
+          },
+          "turns": [
+            {"speaker": "B", "ja": "お電話ありがとうございます。レストラン〇〇でございます。", "kana": "おでんわありがとうございます。レストラン〇〇でございます。", "zh": "感谢您的来电，这里是〇〇餐厅。"},
+            {"speaker": "A", "ja": "今週の金曜日の夜に、二名で予約をお願いしたいのですが。", "kana": "こんしゅうのきんようびのよるに、にめいでよやくをおねがいしたいのですが。", "zh": "我想预约本周五晚上两个人的座位。"},
+            {"speaker": "B", "ja": "何時頃をご希望でしょうか。", "kana": "なんじごろをごきぼうでしょうか。", "zh": "请问您希望几点左右？"},
+            {"speaker": "A", "ja": "午後七時頃を希望しています。", "kana": "ごごしちじごろをきぼうしています。", "zh": "希望晚上七点左右。"},
+            {"speaker": "B", "ja": "申し訳ございません。七時は満席ですが、七時半でしたらご案内できます。", "kana": "もうしわけございません。しちじはまんせきですが、しちじはんでしたらごあんないできます。", "zh": "非常抱歉，七点已经满座，但七点半可以安排。"},
+            {"speaker": "A", "ja": "それでは、七時半でお願いします。", "kana": "それでは、しちじはんでおねがいします。", "zh": "那么就预约七点半。"},
+            {"speaker": "B", "ja": "かしこまりました。お名前とお電話番号をお願いいたします。", "kana": "かしこまりました。おなまえとおでんわばんごうをおねがいいたします。", "zh": "好的，请告诉我您的姓名和电话号码。"}
+          ]
+        },
+        {
+          "id": "cafe_h02",
+          "title": "询问咖啡和甜点推荐",
+          "scene": "顾客在咖啡馆询问店员推荐的饮品和甜点。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "甘すぎない飲み物を探しているのですが、おすすめはありますか。", "kana": "あますぎないのみものをさがしているのですが、おすすめはありますか。", "zh": "我想找一款不太甜的饮料，有什么推荐吗？"},
+            {"speaker": "B", "ja": "でしたら、カフェラテかブラックコーヒーはいかがでしょうか。", "kana": "でしたら、カフェラテかブラックコーヒーはいかがでしょうか。", "zh": "那您觉得拿铁或黑咖啡怎么样？"},
+            {"speaker": "A", "ja": "カフェラテは砂糖が入っていますか。", "kana": "カフェラテはさとうがはいっていますか。", "zh": "拿铁里面有加糖吗？"},
+            {"speaker": "B", "ja": "通常は砂糖を入れておりませんが、ご希望でしたら追加できます。", "kana": "つうじょうはさとうをいれておりませんが、ごきぼうでしたらついかできます。", "zh": "通常不加糖，如果您需要也可以另外添加。"},
+            {"speaker": "A", "ja": "では、カフェラテとおすすめのケーキを一つお願いします。", "kana": "では、カフェラテとおすすめのケーキをひとつおねがいします。", "zh": "那么请给我一杯拿铁和一份推荐的蛋糕。"},
+            {"speaker": "B", "ja": "本日のおすすめはチーズケーキでございます。", "kana": "ほんじつのおすすめはチーズケーキでございます。", "zh": "今天推荐的是芝士蛋糕。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "空席", "kana": "くうせき", "zh": "空位", "note": "空席はありますか表示有空位吗？"},
+        {"ja": "窓側", "kana": "まどがわ", "zh": "靠窗一侧", "note": "窓側の席表示靠窗座位。"},
+        {"ja": "予約", "kana": "よやく", "zh": "预约", "note": "电话预约时常用。"},
+        {"ja": "満席", "kana": "まんせき", "zh": "满座", "note": "満席です表示没有空位。"},
+        {"ja": "希望", "kana": "きぼう", "zh": "希望、要求", "note": "時間を希望する表示希望某个时间。"},
+        {"ja": "本日のおすすめ", "kana": "ほんじつのおすすめ", "zh": "今日推荐", "note": "餐厅和咖啡馆常见表达。"}
+      ]
+    },
+    {
+      "id": "pharmacy",
+      "title": "药妆店与药局",
+      "category": "购物与生活",
+      "description": "练习寻找日用品、询问一般非处方商品、说明简单不适和确认使用说明。",
+      "easy": [
+        {
+          "id": "pharmacy_e01",
+          "title": "询问感冒用品",
+          "scene": "游客在药妆店寻找感冒用品。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。風邪のときに使う商品はありますか。", "kana": "すみません。かぜのときにつかうしょうひんはありますか。", "zh": "不好意思，有感冒时使用的商品吗？"},
+            {"speaker": "B", "ja": "はい、こちらにございます。", "kana": "はい、こちらにございます。", "zh": "有的，在这里。"},
+            {"speaker": "A", "ja": "どこにありますか。", "kana": "どこにありますか。", "zh": "在哪里？"},
+            {"speaker": "B", "ja": "こちらの棚をご覧ください。", "kana": "こちらのたなをごらんください。", "zh": "请看这边的货架。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        },
+        {
+          "id": "pharmacy_e02",
+          "title": "询问商品使用方法",
+          "scene": "顾客购买日用品后，询问如何使用。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "これはどうやって使いますか。", "kana": "これはどうやってつかいますか。", "zh": "这个怎么使用？"},
+            {"speaker": "B", "ja": "説明書に使い方が書いてあります。", "kana": "せつめいしょにつかいかたがかいてあります。", "zh": "说明书上写着使用方法。"},
+            {"speaker": "A", "ja": "英語の説明はありますか。", "kana": "えいごのせつめいはありますか。", "zh": "有英文说明吗？"},
+            {"speaker": "B", "ja": "申し訳ありません。日本語のみです。", "kana": "もうしわけありません。にほんごのみです。", "zh": "不好意思，只有日文。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "pharmacy_h01",
+          "title": "向店员说明身体不适",
+          "scene": "游客在药局向工作人员说明自己的症状，并询问是否有合适的非处方商品。",
+          "roles": {
+            "A": "顾客",
+            "B": "药局工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。昨日から喉が痛くて、少し咳も出るのですが。", "kana": "すみません。きのうからのどがいたくて、すこしせきもでるのですが。", "zh": "不好意思，我从昨天开始喉咙痛，也有一点咳嗽。"},
+            {"speaker": "B", "ja": "それはおつらいですね。熱はありますか。", "kana": "それはおつらいですね。ねつはありますか。", "zh": "那一定很难受。您发烧了吗？"},
+            {"speaker": "A", "ja": "今のところ熱はありません。旅行中なので、一般用の商品があれば確認したいです。", "kana": "いまのところねつはありません。りょこうちゅうなので、いっぱんようのしょうひんがあればかくにんしたいです。", "zh": "目前没有发烧。因为我正在旅行，所以想了解一下有没有一般非处方商品。"},
+            {"speaker": "B", "ja": "承知しました。持病やアレルギー、現在使用している薬はありますか。", "kana": "しょうちしました。じびょうやアレルギー、げんざいしようしているくすりはありますか。", "zh": "明白了。您有既往疾病、过敏情况，或者目前正在使用的药物吗？"},
+            {"speaker": "A", "ja": "特にありません。ただ、説明書を読んでもよく分からない場合はどうすればいいですか。", "kana": "とくにありません。ただ、せつめいしょをよんでもよくわからないばあいはどうすればいいですか。", "zh": "没有特别情况。不过，如果看了说明书还是不太明白，该怎么办？"},
+            {"speaker": "B", "ja": "薬剤師に確認することができます。症状が強い場合や長引く場合は、医療機関にご相談ください。", "kana": "やくざいしにかくにんすることができます。しょうじょうがつよいばあいやながびくばあいは、いりょうきかんにごそうだんください。", "zh": "可以向药剂师确认。如果症状严重或持续不退，请咨询医疗机构。"}
+          ]
+        },
+        {
+          "id": "pharmacy_h02",
+          "title": "询问商品成分与注意事项",
+          "scene": "顾客对某些成分敏感，想确认商品包装上的信息。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "この商品に含まれている成分を確認したいのですが。", "kana": "このしょうひんにふくまれているせいぶんをかくにんしたいのですが。", "zh": "我想确认一下这个商品所含的成分。"},
+            {"speaker": "B", "ja": "成分表示はこちらにございます。", "kana": "せいぶんひょうじはこちらにございます。", "zh": "成分标示在这里。"},
+            {"speaker": "A", "ja": "この成分が入っていない商品はありますか。", "kana": "このせいぶんがはいっていないしょうひんはありますか。", "zh": "有不含这种成分的商品吗？"},
+            {"speaker": "B", "ja": "別の商品もございますので、こちらと比較してみてください。", "kana": "べつのしょうひんもございますので、こちらとひかくしてみてください。", "zh": "还有其他商品，请比较看看这几款。"},
+            {"speaker": "A", "ja": "ありがとうございます。購入する前に、薬剤師にも確認してみます。", "kana": "ありがとうございます。こうにゅうするまえに、やくざいしにもかくにんしてみます。", "zh": "谢谢。购买前我也会向药剂师确认一下。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "薬局", "kana": "やっきょく", "zh": "药局", "note": "购买药品或咨询药剂师的地方。"},
+        {"ja": "薬剤師", "kana": "やくざいし", "zh": "药剂师", "note": "可以咨询药品使用方面的问题。"},
+        {"ja": "喉", "kana": "のど", "zh": "喉咙", "note": "喉が痛い表示喉咙痛。"},
+        {"ja": "咳", "kana": "せき", "zh": "咳嗽", "note": "咳が出る表示咳嗽。"},
+        {"ja": "成分", "kana": "せいぶん", "zh": "成分", "note": "确认商品配方时使用。"},
+        {"ja": "説明書", "kana": "せつめいしょ", "zh": "说明书", "note": "商品的使用说明。"}
+      ]
+    },
+    {
+      "id": "communication",
+      "title": "电话、网络与通讯",
+      "category": "生活服务",
+      "description": "练习购买网络卡、询问 Wi-Fi、处理网络连接问题和打电话沟通。",
+      "easy": [
+        {
+          "id": "communication_e01",
+          "title": "询问 Wi-Fi 密码",
+          "scene": "游客在酒店询问无线网络信息。",
+          "roles": {
+            "A": "住客",
+            "B": "酒店工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "Wi-Fiはありますか。", "kana": "ワイファイはありますか。", "zh": "有 Wi-Fi 吗？"},
+            {"speaker": "B", "ja": "はい、ございます。", "kana": "はい、ございます。", "zh": "有的。"},
+            {"speaker": "A", "ja": "パスワードを教えてください。", "kana": "パスワードをおしえてください。", "zh": "请告诉我密码。"},
+            {"speaker": "B", "ja": "こちらの紙に書いてあります。", "kana": "こちらのかみにかいてあります。", "zh": "写在这张纸上。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        },
+        {
+          "id": "communication_e02",
+          "title": "购买网络卡",
+          "scene": "游客在机场柜台询问购买上网卡。",
+          "roles": {
+            "A": "游客",
+            "B": "柜台工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "旅行中に使えるSIMカードはありますか。", "kana": "りょこうちゅうにつかえるシムカードはありますか。", "zh": "有旅行期间可以使用的 SIM 卡吗？"},
+            {"speaker": "B", "ja": "はい、こちらにございます。", "kana": "はい、こちらにございます。", "zh": "有的，在这里。"},
+            {"speaker": "A", "ja": "七日間使えるものが欲しいです。", "kana": "なのかかんつかえるものがほしいです。", "zh": "我想要可以使用七天的。"},
+            {"speaker": "B", "ja": "こちらの商品がおすすめです。", "kana": "こちらのしょうひんがおすすめです。", "zh": "推荐您这款商品。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "communication_h01",
+          "title": "网络无法连接",
+          "scene": "游客发现手机无法连接酒店 Wi-Fi，向前台求助。",
+          "roles": {
+            "A": "住客",
+            "B": "前台工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。ホテルのWi-Fiに接続しようとしているのですが、うまくつながりません。", "kana": "すみません。ホテルのワイファイにせつぞくしようとしているのですが、うまくつながりません。", "zh": "不好意思，我想连接酒店的 Wi-Fi，但一直无法成功连接。"},
+            {"speaker": "B", "ja": "ご不便をおかけして申し訳ございません。画面に何か表示されていますか。", "kana": "ごふべんをおかけしてもうしわけございません。がめんになにかひょうじされていますか。", "zh": "给您带来不便，非常抱歉。屏幕上有显示什么信息吗？"},
+            {"speaker": "A", "ja": "パスワードが正しくないと表示されます。", "kana": "パスワードがただしくないとひょうじされます。", "zh": "屏幕显示密码不正确。"},
+            {"speaker": "B", "ja": "それでは、こちらのパスワードをもう一度入力してみてください。", "kana": "それでは、こちらのパスワードをもういちどにゅうりょくしてみてください。", "zh": "那么请再试着输入一次这个密码。"},
+            {"speaker": "A", "ja": "今度は接続できました。ありがとうございます。", "kana": "こんどはせつぞくできました。ありがとうございます。", "zh": "这次连接成功了，谢谢。"},
+            {"speaker": "B", "ja": "よかったです。何かございましたら、いつでもお声がけください。", "kana": "よかったです。なにかございましたら、いつでもおこえがけください。", "zh": "那太好了。如果还有什么问题，随时告诉我们。"}
+          ]
+        },
+        {
+          "id": "communication_h02",
+          "title": "询问电话卡流量",
+          "scene": "游客购买网络卡前，询问流量、有效期和使用范围。",
+          "roles": {
+            "A": "游客",
+            "B": "销售人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "こちらのSIMカードは、何日間利用できますか。", "kana": "こちらのシムカードは、なんにちかんりようできますか。", "zh": "请问这张 SIM 卡可以使用多少天？"},
+            {"speaker": "B", "ja": "こちらは七日間ご利用いただけます。", "kana": "こちらはなのかかんごりよういただけます。", "zh": "这款可以使用七天。"},
+            {"speaker": "A", "ja": "データ通信量に制限はありますか。", "kana": "データつうしんりょうにせいげんはありますか。", "zh": "流量有使用限制吗？"},
+            {"speaker": "B", "ja": "一定量を超えると通信速度が遅くなる場合があります。", "kana": "いっていりょうをこえるとつうしんそくどがおそくなるばあいがあります。", "zh": "超过一定流量后，网速可能会变慢。"},
+            {"speaker": "A", "ja": "設定方法が分からない場合、サポートを受けられますか。", "kana": "せっていほうほうがわからないばあい、サポートをうけられますか。", "zh": "如果不知道如何设置，可以获得帮助吗？"},
+            {"speaker": "B", "ja": "はい、説明書をご覧いただくか、こちらの窓口にお問い合わせください。", "kana": "はい、せつめいしょをごらんいただくか、こちらのまどぐちにおといあわせください。", "zh": "可以，请查看说明书，或者联系这个服务窗口。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "接続", "kana": "せつぞく", "zh": "连接", "note": "Wi-Fiに接続する表示连接 Wi-Fi。"},
+        {"ja": "通信", "kana": "つうしん", "zh": "通信、网络连接", "note": "数据通信常用词。"},
+        {"ja": "通信速度", "kana": "つうしんそくど", "zh": "网络速度", "note": "询问网速时使用。"},
+        {"ja": "設定", "kana": "せってい", "zh": "设置", "note": "手机或网络设置。"},
+        {"ja": "有効期限", "kana": "ゆうこうきげん", "zh": "有效期", "note": "确认 SIM 卡或商品有效时间。"},
+        {"ja": "問い合わせ", "kana": "といあわせ", "zh": "咨询、询问", "note": "お問い合わせください表示请联系咨询。"}
+      ]
+    },
+    {
+      "id": "weather",
+      "title": "天气、穿衣与临时安排",
+      "category": "日常交流",
+      "description": "练习讨论天气、询问天气预报、购买雨具和调整旅行计划。",
+      "easy": [
+        {
+          "id": "weather_e01",
+          "title": "讨论天气",
+          "scene": "两位游客在酒店大厅讨论当天的天气。",
+          "roles": {
+            "A": "游客甲",
+            "B": "游客乙"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "今日はいい天気ですね。", "kana": "きょうはいいてんきですね。", "zh": "今天天气真好啊。"},
+            {"speaker": "B", "ja": "そうですね。暖かいですね。", "kana": "そうですね。あたたかいですね。", "zh": "是啊，很暖和。"},
+            {"speaker": "A", "ja": "午後も晴れますか。", "kana": "ごごもはれますか。", "zh": "下午也会是晴天吗？"},
+            {"speaker": "B", "ja": "天気予報では晴れです。", "kana": "てんきよほうでははれです。", "zh": "天气预报说会晴天。"},
+            {"speaker": "A", "ja": "それなら、出かけましょう。", "kana": "それなら、でかけましょう。", "zh": "那我们出门吧。"}
+          ]
+        },
+        {
+          "id": "weather_e02",
+          "title": "购买雨伞",
+          "scene": "突然下雨，游客进入商店购买雨伞。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "傘はありますか。", "kana": "かさはありますか。", "zh": "有雨伞吗？"},
+            {"speaker": "B", "ja": "はい、こちらにあります。", "kana": "はい、こちらにあります。", "zh": "有的，在这里。"},
+            {"speaker": "A", "ja": "いくらですか。", "kana": "いくらですか。", "zh": "多少钱？"},
+            {"speaker": "B", "ja": "五百円です。", "kana": "ごひゃくえんです。", "zh": "五百日元。"},
+            {"speaker": "A", "ja": "これをください。", "kana": "これをください。", "zh": "请给我这个。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "weather_h01",
+          "title": "因为下雨调整行程",
+          "scene": "两位游客发现天气预报显示下雨，讨论是否调整当天计划。",
+          "roles": {
+            "A": "游客甲",
+            "B": "游客乙"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "天気予報によると、午後から雨が降るそうです。", "kana": "てんきよほうによると、ごごからあめがふるそうです。", "zh": "根据天气预报，下午开始好像会下雨。"},
+            {"speaker": "B", "ja": "そうなんですか。今日は外を観光する予定でしたよね。", "kana": "そうなんですか。きょうはそとをかんこうするよていでしたよね。", "zh": "是吗？我们今天原本计划在户外观光，对吧？"},
+            {"speaker": "A", "ja": "はい。雨が強くなる前に、先に屋外の観光地へ行ったほうがよさそうです。", "kana": "はい。あめがつよくなるまえに、さきにおくがいのかんこうちへいったほうがよさそうです。", "zh": "是的。看来最好在雨变大之前先去户外景点。"},
+            {"speaker": "B", "ja": "それなら、午後は美術館や博物館に行くのはどうですか。", "kana": "それなら、ごごはびじゅつかんやはくぶつかんにいくのはどうですか。", "zh": "那下午去美术馆或博物馆怎么样？"},
+            {"speaker": "A", "ja": "いいですね。近くにある施設を調べてみましょう。", "kana": "いいですね。ちかくにあるしせつをしらべてみましょう。", "zh": "好主意。我们查一下附近有哪些设施吧。"},
+            {"speaker": "B", "ja": "傘も持って行ったほうがよさそうですね。", "kana": "かさももっていったほうがよさそうですね。", "zh": "看来也最好带上雨伞。"}
+          ]
+        },
+        {
+          "id": "weather_h02",
+          "title": "询问天气与穿衣建议",
+          "scene": "游客向酒店工作人员询问山区天气和穿衣建议。",
+          "roles": {
+            "A": "游客",
+            "B": "酒店工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "明日、山の方へ出かける予定なのですが、天気はどうでしょうか。", "kana": "あした、やまのほうへでかけるよていなのですが、てんきはどうでしょうか。", "zh": "我计划明天去山区，请问天气怎么样？"},
+            {"speaker": "B", "ja": "山の方は市内より気温が低くなる予報です。", "kana": "やまのほうはしないよりきおんがひくくなるよほうです。", "zh": "预报显示山区气温会比市区低。"},
+            {"speaker": "A", "ja": "上着を持って行ったほうがいいでしょうか。", "kana": "うわぎをもっていったほうがいいでしょうか。", "zh": "我最好带一件外套吗？"},
+            {"speaker": "B", "ja": "はい。風も強くなる可能性がありますので、暖かい服装をおすすめします。", "kana": "はい。かぜもつよくなるかのうせいがありますので、あたたかいふくそうをおすすめします。", "zh": "是的，也有可能起风，建议穿得暖和一些。"},
+            {"speaker": "A", "ja": "雨が降る可能性もありますか。", "kana": "あめがふるかのうせいもありますか。", "zh": "也有下雨的可能吗？"},
+            {"speaker": "B", "ja": "午後は天気が変わりやすいので、雨具も用意しておくと安心です。", "kana": "ごごはてんきがかわりやすいので、あまぐもよういしておくとあんしんです。", "zh": "下午天气容易变化，准备好雨具会比较安心。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "天気予報", "kana": "てんきよほう", "zh": "天气预报", "note": "询问或讨论天气时使用。"},
+        {"ja": "晴れ", "kana": "はれ", "zh": "晴天", "note": "晴れです表示天气晴朗。"},
+        {"ja": "曇り", "kana": "くもり", "zh": "阴天", "note": "曇りです表示多云或阴天。"},
+        {"ja": "気温", "kana": "きおん", "zh": "气温", "note": "確認当天温度时使用。"},
+        {"ja": "上着", "kana": "うわぎ", "zh": "外套", "note": "天气变冷时穿的衣服。"},
+        {"ja": "雨具", "kana": "あまぐ", "zh": "雨具", "note": "包括雨伞和雨衣等。"}
+      ]
+    },
+    {
+      "id": "social",
+      "title": "与当地人聊天和表达感受",
+      "category": "日常会话",
+      "description": "练习分享旅行感受、谈论美食、询问推荐地点和礼貌结束对话。",
+      "easy": [
+        {
+          "id": "social_e01",
+          "title": "分享旅行感受",
+          "scene": "两位游客在旅途中聊天。",
+          "roles": {
+            "A": "游客甲",
+            "B": "游客乙"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "日本の旅行はどうですか。", "kana": "にほんのりょこうはどうですか。", "zh": "日本旅行怎么样？"},
+            {"speaker": "B", "ja": "とても楽しいです。", "kana": "とてもたのしいです。", "zh": "非常开心。"},
+            {"speaker": "A", "ja": "何が一番好きですか。", "kana": "なにがいちばんすきですか。", "zh": "你最喜欢什么？"},
+            {"speaker": "B", "ja": "日本の食べ物が好きです。", "kana": "にほんのたべものがすきです。", "zh": "我喜欢日本的食物。"},
+            {"speaker": "A", "ja": "私も好きです。", "kana": "わたしもすきです。", "zh": "我也喜欢。"}
+          ]
+        },
+        {
+          "id": "social_e02",
+          "title": "询问当地美食",
+          "scene": "游客向当地人询问值得尝试的食物。",
+          "roles": {
+            "A": "游客",
+            "B": "当地人"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "この町の有名な食べ物は何ですか。", "kana": "このまちのゆうめいなたべものはなんですか。", "zh": "这个城市有什么有名的食物？"},
+            {"speaker": "B", "ja": "そばが有名です。", "kana": "そばがゆうめいです。", "zh": "荞麦面很有名。"},
+            {"speaker": "A", "ja": "おすすめのお店はありますか。", "kana": "おすすめのおみせはありますか。", "zh": "有推荐的店吗？"},
+            {"speaker": "B", "ja": "駅の近くにおいしい店があります。", "kana": "えきのちかくにおいしいみせがあります。", "zh": "车站附近有一家很好吃的店。"},
+            {"speaker": "A", "ja": "ありがとうございます。行ってみます。", "kana": "ありがとうございます。いってみます。", "zh": "谢谢，我去看看。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "social_h01",
+          "title": "与当地人聊旅行计划",
+          "scene": "游客在餐厅与当地人聊天，讨论接下来的旅行安排。",
+          "roles": {
+            "A": "游客",
+            "B": "当地人"
+          },
+          "turns": [
+            {"speaker": "B", "ja": "日本にはどのくらい滞在する予定ですか。", "kana": "にほんにはどのくらいたいざいするよていですか。", "zh": "您计划在日本停留多久？"},
+            {"speaker": "A", "ja": "全部で十日間です。最初は東京にいて、その後京都へ移動する予定です。", "kana": "ぜんぶでとおかかんです。さいしょはとうきょうにいて、そのあときょうとへいどうするよていです。", "zh": "总共十天。最初待在东京，之后计划前往京都。"},
+            {"speaker": "B", "ja": "京都ではどのような場所に行ってみたいですか。", "kana": "きょうとではどのようなばしょにいってみたいですか。", "zh": "在京都想去什么样的地方呢？"},
+            {"speaker": "A", "ja": "有名なお寺だけでなく、地元の人がよく行くような場所にも行ってみたいです。", "kana": "ゆうめいなおてらだけでなく、じもとのひとがよくいくようなばしょにもいってみたいです。", "zh": "除了有名的寺庙，我也想去一些当地人经常去的地方。"},
+            {"speaker": "B", "ja": "それでしたら、少し中心部から離れた地域を散歩してみるのもおすすめです。", "kana": "それでしたら、すこしちゅうしんぶからはなれたちいきをさんぽしてみるのもおすすめです。", "zh": "那样的话，我也推荐您去稍微远离市中心的地区散散步。"},
+            {"speaker": "A", "ja": "いいですね。観光客があまり多くない場所を探してみます。", "kana": "いいですね。かんこうきゃくがあまりおおくないばしょをさがしてみます。", "zh": "不错。我会找一些游客不太多的地方。"}
+          ]
+        },
+        {
+          "id": "social_h02",
+          "title": "礼貌地结束聊天",
+          "scene": "游客与当地人聊了一会儿，准备继续行程。",
+          "roles": {
+            "A": "游客",
+            "B": "当地人"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "いろいろ教えてくださって、ありがとうございました。", "kana": "いろいろおしえてくださって、ありがとうございました。", "zh": "谢谢您告诉我这么多信息。"},
+            {"speaker": "B", "ja": "いえいえ。少しでもお役に立てたならよかったです。", "kana": "いえいえ。すこしでもおやくにたてたならよかったです。", "zh": "不客气。只要能帮上一点忙就好了。"},
+            {"speaker": "A", "ja": "おかげで、これからの予定が決まりました。", "kana": "おかげで、これからのよていがきまりました。", "zh": "多亏了您，我接下来的行程也确定了。"},
+            {"speaker": "B", "ja": "それはよかったです。どうぞ旅行を楽しんでください。", "kana": "それはよかったです。どうぞりょこうをたのしんでください。", "zh": "那太好了。祝您旅途愉快。"},
+            {"speaker": "A", "ja": "ありがとうございます。それでは、失礼します。", "kana": "ありがとうございます。それでは、しつれいします。", "zh": "谢谢。那么我先告辞了。"},
+            {"speaker": "B", "ja": "お気をつけて。", "kana": "おきをつけて。", "zh": "请一路小心。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "地元", "kana": "じもと", "zh": "当地、本地", "note": "地元の人表示当地人。"},
+        {"ja": "有名", "kana": "ゆうめい", "zh": "有名", "note": "有名な場所表示著名地点。"},
+        {"ja": "おすすめ", "kana": "おすすめ", "zh": "推荐", "note": "询问当地推荐时常用。"},
+        {"ja": "散歩", "kana": "さんぽ", "zh": "散步", "note": "町を散歩する表示在街区散步。"},
+        {"ja": "おかげで", "kana": "おかげで", "zh": "多亏了", "note": "表示因为对方的帮助而有好结果。"},
+        {"ja": "お気をつけて", "kana": "おきをつけて", "zh": "请小心、一路平安", "note": "告别时常用表达。"}
+      ]
+    },
+    {
+      "id": "hotel_problem",
+      "title": "酒店投诉与特殊需求",
+      "category": "住宿",
+      "description": "练习处理房间噪音、清洁问题、延迟退房和特殊住宿需求。",
+      "easy": [
+        {
+          "id": "hotel_problem_e01",
+          "title": "询问能否延迟退房",
+          "scene": "住客向前台询问是否可以晚一点退房。",
+          "roles": {
+            "A": "住客",
+            "B": "前台工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "チェックアウトの時間を遅らせることはできますか。", "kana": "チェックアウトのじかんをおくらせることはできますか。", "zh": "可以延迟退房时间吗？"},
+            {"speaker": "B", "ja": "何時までをご希望ですか。", "kana": "なんじまでをごきぼうですか。", "zh": "您希望延迟到几点？"},
+            {"speaker": "A", "ja": "午後一時までお願いしたいです。", "kana": "ごごいちじまでおねがいしたいです。", "zh": "我希望延迟到下午一点。"},
+            {"speaker": "B", "ja": "確認いたします。", "kana": "かくにんいたします。", "zh": "我确认一下。"}
+          ]
+        },
+        {
+          "id": "hotel_problem_e02",
+          "title": "请求补充毛巾",
+          "scene": "住客向前台请求多拿几条毛巾。",
+          "roles": {
+            "A": "住客",
+            "B": "前台工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。タオルをもう二枚いただけますか。", "kana": "すみません。タオルをもうにまいいただけますか。", "zh": "不好意思，可以再给我两条毛巾吗？"},
+            {"speaker": "B", "ja": "かしこまりました。お部屋にお届けします。", "kana": "かしこまりました。おへやにおとどけします。", "zh": "好的，我们会送到您的房间。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "hotel_problem_h01",
+          "title": "反映房间噪音问题",
+          "scene": "住客因为隔壁房间声音太大而联系前台。",
+          "roles": {
+            "A": "住客",
+            "B": "前台工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "夜分に申し訳ありません。隣の部屋から大きな音が聞こえて、なかなか眠れないのですが。", "kana": "やぶんにもうしわけありません。となりのへやからおおきなおとがきこえて、なかなかねむれないのですが。", "zh": "深夜打扰了，非常抱歉。隔壁房间传来很大的声音，我一直无法入睡。"},
+            {"speaker": "B", "ja": "ご迷惑をおかけして申し訳ございません。何号室にお泊まりでしょうか。", "kana": "ごめいわくをおかけしてもうしわけございません。なんごうしつにおとまりでしょうか。", "zh": "给您带来困扰，非常抱歉。请问您住几号房？"},
+            {"speaker": "A", "ja": "五〇二号室です。", "kana": "ごひゃくにごうしつです。", "zh": "502号房。"},
+            {"speaker": "B", "ja": "すぐに状況を確認し、必要であればお声がけいたします。", "kana": "すぐにじょうきょうをかくにんし、ひつようであればおこえがけいたします。", "zh": "我们会马上确认情况，必要时会与对方沟通。"},
+            {"speaker": "A", "ja": "ありがとうございます。明日も早いので、できれば静かにしていただけると助かります。", "kana": "ありがとうございます。あしたもはやいので、できればしずかにしていただけるとたすかります。", "zh": "谢谢。我明天也要早起，如果能尽量保持安静就太好了。"},
+            {"speaker": "B", "ja": "承知しました。ご不便をおかけして申し訳ございません。", "kana": "しょうちしました。ごふべんをおかけしてもうしわけございません。", "zh": "明白了。给您带来不便，非常抱歉。"}
+          ]
+        },
+        {
+          "id": "hotel_problem_h02",
+          "title": "要求更换房间",
+          "scene": "住客发现房间设施无法正常使用，希望更换房间。",
+          "roles": {
+            "A": "住客",
+            "B": "前台工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "先ほどから部屋の水道のお湯が出ないのですが、確認していただけますか。", "kana": "さきほどからへやのすいどうのおゆがでないのですが、かくにんしていただけますか。", "zh": "刚才开始房间的水龙头就没有热水，可以帮我检查一下吗？"},
+            {"speaker": "B", "ja": "申し訳ございません。設備の担当者に確認させます。", "kana": "もうしわけございません。せつびのたんとうしゃにかくにんさせます。", "zh": "非常抱歉。我会让设备维修人员确认。"},
+            {"speaker": "A", "ja": "もし修理に時間がかかるようでしたら、別の部屋に移ることはできますか。", "kana": "もししゅうりにじかんがかかるようでしたら、べつのへやにうつることはできますか。", "zh": "如果维修需要很长时间，可以换到其他房间吗？"},
+            {"speaker": "B", "ja": "空室を確認いたします。少々お待ちいただけますでしょうか。", "kana": "くうしつをかくにんいたします。しょうしょうおまちいただけますでしょうか。", "zh": "我确认一下空房情况，可以请您稍等吗？"},
+            {"speaker": "A", "ja": "はい。できれば同じタイプの部屋を希望します。", "kana": "はい。できればおなじタイプのへやをきぼうします。", "zh": "好的。如果可以的话，我希望换成同一种房型。"},
+            {"speaker": "B", "ja": "かしこまりました。確認でき次第、ご案内いたします。", "kana": "かしこまりました。かくにんできしだい、ごあんないいたします。", "zh": "好的。确认后我们会为您安排。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "延長", "kana": "えんちょう", "zh": "延长", "note": "滞在時間を延長する表示延长停留时间。"},
+        {"ja": "騒音", "kana": "そうおん", "zh": "噪音", "note": "房间太吵时使用。"},
+        {"ja": "隣", "kana": "となり", "zh": "旁边、隔壁", "note": "隣の部屋表示隔壁房间。"},
+        {"ja": "設備", "kana": "せつび", "zh": "设备、设施", "note": "酒店房间设施问题常用。"},
+        {"ja": "修理", "kana": "しゅうり", "zh": "维修", "note": "修理に時間がかかる表示维修需要时间。"},
+        {"ja": "空室", "kana": "くうしつ", "zh": "空房", "note": "更换房间时需要确认。"}
+      ]
+    },
+    {
+      "id": "restaurant_special",
+      "title": "居酒屋与日本特色餐饮",
+      "category": "餐饮",
+      "description": "练习居酒屋点餐、询问小菜、追加饮料、确认收费和分开结账。",
+      "easy": [
+        {
+          "id": "restaurant_special_e01",
+          "title": "居酒屋点餐",
+          "scene": "两位朋友进入居酒屋点菜。",
+          "roles": {
+            "A": "顾客甲",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "B", "ja": "いらっしゃいませ。何名様ですか。", "kana": "いらっしゃいませ。なんめいさまですか。", "zh": "欢迎光临，请问几位？"},
+            {"speaker": "A", "ja": "二人です。", "kana": "ふたりです。", "zh": "两位。"},
+            {"speaker": "B", "ja": "こちらの席へどうぞ。", "kana": "こちらのせきへどうぞ。", "zh": "请到这边的座位。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"},
+            {"speaker": "B", "ja": "最初のお飲み物はいかがですか。", "kana": "さいしょのおのみものはいかがですか。", "zh": "请问先来点什么饮料？"},
+            {"speaker": "A", "ja": "ウーロン茶を二つお願いします。", "kana": "ウーロンちゃをふたつおねがいします。", "zh": "请给我们两杯乌龙茶。"}
+          ]
+        },
+        {
+          "id": "restaurant_special_e02",
+          "title": "追加点菜",
+          "scene": "顾客吃了一会儿后想再追加一些菜品。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません、追加で枝豆をお願いします。", "kana": "すみません、ついかでえだまめをおねがいします。", "zh": "不好意思，另外再加一份毛豆。"},
+            {"speaker": "B", "ja": "かしこまりました。", "kana": "かしこまりました。", "zh": "好的。"},
+            {"speaker": "A", "ja": "あと、焼き鳥も二本お願いします。", "kana": "あと、やきとりもにほんおねがいします。", "zh": "另外再来两串烤鸡肉串。"},
+            {"speaker": "B", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "restaurant_special_h01",
+          "title": "确认居酒屋收费方式",
+          "scene": "顾客第一次进入居酒屋，想了解小菜费和座位费。",
+          "roles": {
+            "A": "顾客",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "すみません。こちらのお店では、お通し代や席料はかかりますか。", "kana": "すみません。こちらのおみせでは、おとおしだいやせきりょうはかかりますか。", "zh": "不好意思，请问贵店会收取开胃小菜费或座位费吗？"},
+            {"speaker": "B", "ja": "はい、お一人様につきお通し代をいただいております。", "kana": "はい、おひとりさまにつきおとおしだいをいただいております。", "zh": "是的，我们会按每位顾客收取开胃小菜费。"},
+            {"speaker": "A", "ja": "その料金はメニューに含まれていますか。", "kana": "そのりょうきんはメニューにふくまれていますか。", "zh": "这笔费用包含在菜单价格里吗？"},
+            {"speaker": "B", "ja": "別料金となりますので、会計の際に加算されます。", "kana": "べつりょうきんとなりますので、かいけいのさいにかさんされます。", "zh": "这是额外费用，结账时会另外加上。"},
+            {"speaker": "A", "ja": "分かりました。説明していただきありがとうございます。", "kana": "わかりました。せつめいしていただきありがとうございます。", "zh": "明白了，谢谢您的说明。"},
+            {"speaker": "B", "ja": "ご不明な点があれば、いつでもお尋ねください。", "kana": "ごふめいなてんがあれば、いつでもおたずねください。", "zh": "如果还有不清楚的地方，随时可以询问。"}
+          ]
+        },
+        {
+          "id": "restaurant_special_h02",
+          "title": "请求分开结账",
+          "scene": "两位朋友用餐结束后，希望分别付款。",
+          "roles": {
+            "A": "顾客甲",
+            "B": "店员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "お会計をお願いしたいのですが、二人で別々に支払うことはできますか。", "kana": "おかいけいをおねがいしたいのですが、ふたりでべつべつにしはらうことはできますか。", "zh": "我们想结账，可以两个人分别付款吗？"},
+            {"speaker": "B", "ja": "申し訳ございません。当店では個別会計に対応しておりません。", "kana": "もうしわけございません。とうてんではこべつかいけいにたいおうしておりません。", "zh": "非常抱歉，本店不支持分别结账。"},
+            {"speaker": "A", "ja": "そうですか。それでは、まとめてカードで支払います。", "kana": "そうですか。それでは、まとめてカードでしはらいます。", "zh": "这样啊。那么我们一起用卡付款。"},
+            {"speaker": "B", "ja": "かしこまりました。こちらにカードをお願いいたします。", "kana": "かしこまりました。こちらにカードをおねがいいたします。", "zh": "好的，请把卡交给我。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "居酒屋", "kana": "いざかや", "zh": "日式居酒屋", "note": "提供酒类和下酒菜的餐饮店。"},
+        {"ja": "お通し", "kana": "おとおし", "zh": "开胃小菜", "note": "部分居酒屋会自动提供并收费。"},
+        {"ja": "席料", "kana": "せきりょう", "zh": "座位费", "note": "进入店铺或使用座位可能产生的费用。"},
+        {"ja": "追加", "kana": "ついか", "zh": "追加、增加", "note": "追加で注文する表示追加点餐。"},
+        {"ja": "枝豆", "kana": "えだまめ", "zh": "毛豆", "note": "日本居酒屋常见小菜。"},
+        {"ja": "個別会計", "kana": "こべつかいけい", "zh": "分别结账", "note": "询问能否分开付款时使用。"}
+      ]
+    },
+    {
+      "id": "train_ticket",
+      "title": "新干线与长途交通",
+      "category": "交通",
+      "description": "练习购买新干线车票、指定席、自由席、确认车厢和处理错过列车。",
+      "easy": [
+        {
+          "id": "train_ticket_e01",
+          "title": "购买新干线车票",
+          "scene": "游客在车站窗口购买前往京都的新干线车票。",
+          "roles": {
+            "A": "游客",
+            "B": "售票员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "京都までの新幹線の切符を一枚ください。", "kana": "きょうとまでのしんかんせんのきっぷをいちまいください。", "zh": "请给我一张到京都的新干线车票。"},
+            {"speaker": "B", "ja": "指定席と自由席、どちらになさいますか。", "kana": "していせきとじゆうせき、どちらになさいますか。", "zh": "您要指定席还是自由席？"},
+            {"speaker": "A", "ja": "指定席でお願いします。", "kana": "していせきでおねがいします。", "zh": "请给我指定席。"},
+            {"speaker": "B", "ja": "何時の列車をご希望ですか。", "kana": "なんじのれっしゃをごきぼうですか。", "zh": "您希望乘坐几点的列车？"},
+            {"speaker": "A", "ja": "午前十時の列車がいいです。", "kana": "ごぜんじゅうじのれっしゃがいいです。", "zh": "我想坐上午十点的列车。"}
+          ]
+        },
+        {
+          "id": "train_ticket_e02",
+          "title": "确认车厢和座位",
+          "scene": "游客拿到新干线车票后确认车厢和座位号。",
+          "roles": {
+            "A": "游客",
+            "B": "车站工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "この切符の座席はどこですか。", "kana": "このきっぷのざせきはどこですか。", "zh": "这张票的座位在哪里？"},
+            {"speaker": "B", "ja": "八号車の十二番です。", "kana": "はちごうしゃのじゅうにばんです。", "zh": "八号车厢十二号座位。"},
+            {"speaker": "A", "ja": "ホームは何番ですか。", "kana": "ホームはなんばんですか。", "zh": "是几号站台？"},
+            {"speaker": "B", "ja": "二番ホームです。", "kana": "にばんホームです。", "zh": "二号站台。"},
+            {"speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "zh": "谢谢。"}
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "id": "train_ticket_h01",
+          "title": "确认指定席与行李规定",
+          "scene": "游客购买新干线车票，并询问大件行李的携带规定。",
+          "roles": {
+            "A": "游客",
+            "B": "售票员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "京都までの新幹線を予約したいのですが、大きなスーツケースを持ち込むことはできますか。", "kana": "きょうとまでのしんかんせんをよやくしたいのですが、おおきなスーツケースをもちこむことはできますか。", "zh": "我想预订去京都的新干线，请问可以携带大型行李箱上车吗？"},
+            {"speaker": "B", "ja": "荷物の大きさによって、事前予約が必要な場合があります。", "kana": "にもつのおおきさによって、じぜんよやくがひつようなばあいがあります。", "zh": "根据行李尺寸，有时需要提前预约。"},
+            {"speaker": "A", "ja": "こちらのスーツケースは対象になるでしょうか。", "kana": "こちらのスーツケースはたいしょうになるでしょうか。", "zh": "请问我这个行李箱属于需要预约的范围吗？"},
+            {"speaker": "B", "ja": "サイズを確認しますので、こちらに置いていただけますか。", "kana": "サイズをかくにんしますので、こちらにおいていただけますか。", "zh": "我需要确认尺寸，可以请您把它放在这里吗？"},
+            {"speaker": "A", "ja": "はい。必要であれば、荷物置き場に近い席を希望します。", "kana": "はい。ひつようであれば、にもつおきばにちかいせきをきぼうします。", "zh": "好的。如果需要的话，我希望安排靠近行李放置处的座位。"},
+            {"speaker": "B", "ja": "承知しました。空席状況を確認してご案内いたします。", "kana": "しょうちしました。くうせきじょうきょうをかくにんしてごあんないいたします。", "zh": "明白了。我确认空位情况后为您安排。"}
+          ]
+        },
+        {
+          "id": "train_ticket_h02",
+          "title": "错过列车后询问改签",
+          "scene": "游客因为交通延误错过了原定的新干线。",
+          "roles": {
+            "A": "游客",
+            "B": "车站工作人员"
+          },
+          "turns": [
+            {"speaker": "A", "ja": "予約していた新幹線に間に合わなかったのですが、別の列車に変更できますか。", "kana": "よやくしていたしんかんせんにまにあわなかったのですが、べつのれっしゃにへんこうできますか。", "zh": "我没赶上原本预约的新干线，可以改乘其他列车吗？"},
+            {"speaker": "B", "ja": "切符の種類によって取り扱いが異なりますので、確認いたします。", "kana": "きっぷのしゅるいによってとりあつかいがことなりますので、かくにんいたします。", "zh": "根据车票种类，处理方式会有所不同，我帮您确认一下。"},
+            {"speaker": "A", "ja": "できれば、次に出発する列車に乗りたいです。", "kana": "できれば、つぎにしゅっぱつするれっしゃにのりたいです。", "zh": "如果可以的话，我想乘坐下一班出发的列车。"},
+            {"speaker": "B", "ja": "空席があれば変更できる場合があります。こちらの窓口で確認します。", "kana": "くうせきがあればへんこうできるばあいがあります。こちらのまどぐちでかくにんします。", "zh": "如果有空位，有时可以更改。我在这个窗口帮您确认。"},
+            {"speaker": "A", "ja": "追加料金が必要な場合は、先に教えていただけますか。", "kana": "ついかりょうきんがひつようなばあいは、さきにおしえていただけますか。", "zh": "如果需要额外费用，可以先告诉我吗？"},
+            {"speaker": "B", "ja": "もちろんです。変更できる列車と料金をご案内いたします。", "kana": "もちろんです。へんこうできるれっしゃとりょうきんをごあんないいたします。", "zh": "当然可以。我会告诉您可以更改的列车和费用。"}
+          ]
+        }
+      ],
+      "vocabulary": [
+        {"ja": "新幹線", "kana": "しんかんせん", "zh": "新干线", "note": "日本高速铁路。"},
+        {"ja": "指定席", "kana": "していせき", "zh": "指定席", "note": "车票上有指定座位。"},
+        {"ja": "自由席", "kana": "じゆうせき", "zh": "自由席", "note": "在自由席车厢内自行选择座位。"},
+        {"ja": "車両", "kana": "しゃりょう", "zh": "车厢、车辆", "note": "八号車表示八号车厢。"},
+        {"ja": "空席", "kana": "くうせき", "zh": "空位", "note": "确认是否还有座位。"},
+        {"ja": "変更", "kana": "へんこう", "zh": "更改", "note": "切符を変更する表示更改车票。"}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+
+// 读取 JSON 教学数据
+const DATA = JSON.parse(
+  document.getElementById("lesson-data").textContent
+);
+
+let chapterIndex = 0;
+let level = "easy";
+let playbackRate = 1;
+const SPEED_RATES = [0.6, 0.8, 1, 1.2, 1.5];
+
+const hidden = {
+  jp: false,
+  cn: false,
+  kana: false
+};
+
+const $ = id => document.getElementById(id);
+
+function adjustSpeed(change) {
+  const currentIndex = SPEED_RATES.indexOf(playbackRate);
+  const nextIndex = Math.max(0, Math.min(
+    SPEED_RATES.length - 1,
+    currentIndex + change
+  ));
+  playbackRate = SPEED_RATES[nextIndex];
+  $("speedValue").textContent = playbackRate.toFixed(1) + "x";
+  $("slowerBtn").disabled = nextIndex === 0;
+  $("fasterBtn").disabled = nextIndex === SPEED_RATES.length - 1;
+}
+
+const CHAPTER_ICONS = {
+  greetings: "👋",
+  airport: "✈️",
+  hotel: "🏨",
+  restaurant: "🍽️",
+  shopping: "🛍️",
+  transport: "🚃",
+  directions: "🧭",
+  sightseeing: "📸",
+  onsen: "♨️",
+  emergency: "🆘",
+  convenience: "🏪",
+  luggage: "🧳",
+  taxi: "🚕",
+  cafe: "☕",
+  pharmacy: "💊",
+  communication: "📱",
+  weather: "🌤️",
+  social: "💬",
+  hotel_problem: "🛎️",
+  restaurant_special: "🍶",
+  train_ticket: "🚄"
+};
+
+function chapterIcon(chapter) {
+  return chapter.icon || CHAPTER_ICONS[chapter.id] || "📍";
+}
+
+function currentChapter() {
+  return DATA.chapters[chapterIndex];
+}
+
+// 安全创建文本节点
+function make(tag, className, text) {
+  const el = document.createElement(tag);
+  el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+// 语音播放
+function speak(text, element) {
+  if (!window.speechSynthesis) {
+    alert("当前浏览器不支持语音合成");
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  document.querySelectorAll(".lesson")
+    .forEach(el => el.classList.remove("playing"));
+
+  if (element) element.classList.add("playing");
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "ja-JP";
+  utterance.rate = playbackRate;
+
+  utterance.onend = () => {
+    if (element) element.classList.remove("playing");
+  };
+
+  utterance.onerror = () => {
+    if (element) element.classList.remove("playing");
+  };
+
+  speechSynthesis.speak(utterance);
+}
+
+function stopSpeech() {
+  speechSynthesis.cancel();
+  document.querySelectorAll(".lesson")
+    .forEach(el => el.classList.remove("playing"));
+}
+
+// 渲染章节
+function renderScenes() {
+  const box = $("scenes");
+  box.innerHTML = "";
+
+  DATA.chapters.forEach((chapter, index) => {
+    const btn = make(
+      "button",
+      "scene" + (index === chapterIndex ? " active" : ""),
+      chapterIcon(chapter) + " " + chapter.title
+    );
+
+    btn.onclick = () => {
+      stopSpeech();
+      chapterIndex = index;
+      renderAll();
+    };
+
+    box.appendChild(btn);
+  });
+}
+
+// 渲染课程
+function renderLessons() {
+  const chapter = currentChapter();
+  const scenes = chapter[level] || [];
+  const turnCount = scenes.reduce(
+    (sum, scene) => sum + (scene.turns || []).length,
+    0
+  );
+
+  $("sceneName").textContent =
+    chapterIcon(chapter) + " " + chapter.title;
+
+  $("sceneCount").textContent =
+    scenes.length + " 个场景 · " + turnCount + " 句";
+
+  $("levelName").textContent =
+    (level === "easy" ? "简单版" : "困难版") + " · 场景对话";
+
+  $("progress").textContent =
+    "共 " + turnCount + " 句";
+
+  const box = $("lessons");
+  box.innerHTML = "";
+
+  if (!scenes.length) {
+    box.appendChild(make("div", "empty", "暂无此难度的练习内容"));
+    return;
+  }
+
+  scenes.forEach((scene, sceneIndex) => {
+    const dialog = make("div", "dialog");
+    const roles = scene.roles || {};
+
+    dialog.appendChild(
+      make(
+        "div",
+        "dialog-title",
+        (sceneIndex + 1) + ". " + scene.title
+      )
+    );
+
+    if (scene.scene) {
+      dialog.appendChild(make("div", "dialog-scene", scene.scene));
+    }
+
+    const roleText = Object.keys(roles)
+      .map(key => key + "：" + roles[key])
+      .join(" · ");
+
+    if (roleText) {
+      dialog.appendChild(make("div", "dialog-roles", roleText));
+    }
+
+    (scene.turns || []).forEach(turn => {
+      const row = make("div", "lesson");
+      const speaker = turn.speaker || "";
+
+      if (speaker) {
+        const speakerLabel = make(
+          "div",
+          "lesson-speaker",
+          speaker + (roles[speaker] ? " · " + roles[speaker] : "")
+        );
+        row.appendChild(speakerLabel);
+      }
+
+      const jp = make(
+        "div",
+        "lesson-jp" + (hidden.jp ? " masked" : ""),
+        turn.ja
+      );
+
+      const kana = make(
+        "div",
+        "lesson-kana" + (hidden.kana ? " masked" : ""),
+        turn.kana
+      );
+
+      const cn = make(
+        "div",
+        "lesson-cn" + (hidden.cn ? " masked" : ""),
+        turn.zh
+      );
+
+      const icon = make("div", "play-icon", "▶");
+
+      row.append(jp, kana, cn, icon);
+
+      row.onclick = () => speak(turn.ja, row);
+
+      dialog.appendChild(row);
+    });
+
+    box.appendChild(dialog);
+  });
+}
+
+// 渲染词汇
+function renderWords() {
+  const box = $("words");
+  box.innerHTML = "";
+
+  const words = currentChapter().vocabulary || [];
+
+  if (!words.length) {
+    box.appendChild(make("div", "empty", "本章暂时没有词汇"));
+    return;
+  }
+
+  words.forEach(item => {
+    const word = make("div", "word");
+
+    word.append(
+      make("div", "word-jp", item.ja),
+      make("div", "word-kana", item.kana),
+      make("div", "word-cn", item.zh)
+    );
+
+    if (item.note) {
+      word.append(make("div", "word-note", item.note));
+    }
+
+    word.onclick = () => speak(item.ja);
+
+    box.appendChild(word);
+  });
+}
+
+// 难度切换
+function setLevel(value) {
+  stopSpeech();
+  level = value;
+
+  $("easyBtn").classList.toggle("active", value === "easy");
+  $("hardBtn").classList.toggle("active", value === "hard");
+
+  renderLessons();
+}
+
+// 显示隐藏
+function toggle(type) {
+  hidden[type] = !hidden[type];
+
+  const names = {
+    jp: "日语",
+    cn: "中文",
+    kana: "假名"
+  };
+
+  const buttons = {
+    jp: "jpToggle",
+    cn: "cnToggle",
+    kana: "kanaToggle"
+  };
+
+  const btn = $(buttons[type]);
+
+  btn.textContent =
+    names[type] + "：" + (hidden[type] ? "隐藏" : "显示");
+
+  btn.classList.toggle("active", hidden[type]);
+
+  renderLessons();
+}
+
+// 全部显示
+function showAll() {
+  Object.keys(hidden).forEach(key => {
+    hidden[key] = false;
+  });
+
+  ["jp", "cn", "kana"].forEach(key => {
+    const names = {
+      jp: "日语",
+      cn: "中文",
+      kana: "假名"
+    };
+
+    $(key + "Toggle").textContent = names[key] + "：显示";
+    $(key + "Toggle").classList.remove("active");
+  });
+
+  renderLessons();
+}
+
+// 统一刷新
+function renderAll() {
+  renderScenes();
+  renderLessons();
+  renderWords();
+}
+
+$("scenes").addEventListener("wheel", event => {
+  if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+    event.preventDefault();
+    event.currentTarget.scrollLeft += event.deltaY;
+  }
+}, { passive:false });
+
+renderAll();
+
+</script>
+</body>
+</html>
